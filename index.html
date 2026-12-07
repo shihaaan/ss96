@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SS96 greyscale</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%2252%22%20height%3D%2258%22%20rx%3D%2210%22%20fill%3D%22%23f7f7f5%22%20stroke%3D%22%230b0b0c%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M8%2014a8%208%200%200%201%208-8h32a8%208%200%200%201%208%208v8H8z%22%20fill%3D%22%230b0b0c%22/%3E%3Crect%20x%3D%2224%22%20y%3D%2210%22%20width%3D%2216%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23d1281e%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2CArial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2224%22%20fill%3D%22%230b0b0c%22%20letter-spacing%3D%22-1%22%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD+klEQVR4nOxXb0xTVxT/vfKvow1hBITxR9CqUZeAbIQ5kgXdyPxkQtjQLNIPS7ZhzD7MuIlE/bRoNCDGBMEoMUb8QwwJDRgTKaVoYopBhCLVWNJKJBUwhUDg0VJKn/defU2B0j6Fhi/+kva+d8575553zu/ec48Ma4xwf0KFQqEWBK4QEHZyHJeMFUAQhDcA1+nxCE1OJ39jsZ5bNHESGW4S8Y8ICQQt+VPzPD8qSsJ81ZGRkc108uzsbMTFfYnZWRf5zWIliImJgUq1ESkpKRgZGVURUfbc3Nx1Ue+NQHR09B8cJ7uyY0cWenuNCAUyMzPR19dHroTfSRSuUZkPB7hf6L/T6Qxo5P84JXZHR0DGLcgePIIA/cwcTo5PL/uuy/U+muTRIjJcW+AAIdv3dLTZ3iAQfvhi6eQUVEZ1geBj+1vvvOKFQqEUIAFZkeH4JircbwSezrphdLmlmAHPT3Of5MBqQXRAhjXGmjuwZCe020cRSsTHJy64/5yCzw6Ef8zDk5OTMJsHWKFKTU1FVFSUV+fxeDAwMACHw4nk5K+QkJBAd9egNiU5YDKZcOjQ33j9eggbNmSQgvIMYWFhaGpqRF5eHk6cOIn6+pvIyEjH8PAIxsfHUVDwExoabgW1LSkF1dU1ePnSjMePDWhvb8O9ey2IjY2FVqsjETHj0qXLUKtL8OCBnlTSbhQX/wqr9RUGBweD2pYUAYfDAbfbjY6ODuzbV4zc3Fzi0HOmMxr72EhLuN1uJ+s8HrW1FyEVkiJw7FgZkpISWRroRpKfvxunT59hnMjKykRp6Z/o7OzE1q1fIz19Iw4cUJNoPJRiemkxWm4npCRra9Ph/v1W8tVG9sW7duWjsfEO09tsNmg0Gjx6ZMCTJ92MB83NTYwjvhB3wmWr4WIHXC4XWlruQqlUYs+en5mMHDSxd28hurq6CCd0MBgMKCoqJKsjjul1unbs3/8bjh8vx+HD/wR0ICgHyDkRNTW1jIQVFWfZ2c5kek4i0Ivt27cRor0iKSqHXq8nqfgLU1NTuH27gb2rUqmCmZeWgqGhIZSVlaO1VeuV5eTkoKqqkjlRV3cVlZXnGAkp6EH04MFSHD367xJbH50CX0xMTMBisSItLQ3r1iUs0M3Pz7MoUWzevAkREf6PZwEcUIyQ20Sz+YU3l6sNSswtW7ZRDg3PzPCs4fEuQ8KrHjpaLBaECj62u8ULHwc8dXQ8f/4CQoWKiio2khJRLcq8nRHZ6V6QvO20Wq2benp6sX59Glt6crkcK8HY2Bj6+/tx5Mh/bHmSSGtI+E+Jen+9YT0RFyAkELQ8z5UA02/9OiBCLleUyGQc6V6E71ahO7Z96I41/rrjdwAAAP//May5MQAAAAZJREFUAwCbsZ61THZ5ewAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a car lover's personal site, punchy, colourful, friendly, never salesy
+   IDEA the stuff you collect at car meets: an all access lanyard pass, ticket stubs, wristbands, stickers
+   PICTURE the SS96 all access pass on a striped lanyard, with a track day wristband and an admit one stub
+   COLOUR greyscale paint finishes: gloss black, graphite, gunmetal, Nardo, brushed silver, chalk; one tail-light red for tiny details
+   TYPE Archivo condensed 900 display, Archivo text; black outlines and hard offset shadows on every object
+   LAYOUT hero words left, pass right; sections full-bleed colour bands with objects; phone stacks words then objects */
+:root{color-scheme:light;--gr:#1f2022;--ox:#3b3d40;--br:#c7c8c9;--ch:#ebeae7;--nd:#8a8c8e;--gp:#0e0e0f;--k:#0b0b0c;--w:#f7f7f5;--sh:rgba(0,0,0,.38);--acc:#d1281e;--brush:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ch);color:var(--k);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}svg{display:block;max-width:100%}
+.band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,16px);border-top:2px solid var(--k)}
+.wrap{max-width:1240px;margin:0 auto}
+.cond{font-stretch:62%;font-weight:900;line-height:.92;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2.cond{font-size:clamp(52px,7vw,104px)}
+p{margin:0 0 14px;max-width:62ch;text-wrap:pretty}
+.lead{font-size:clamp(19px,1.9vw,23px);font-weight:600}
+.obj{border:2px solid var(--k);box-shadow:6px 6px 0 var(--sh)}
+nav{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:12px max(5vw,16px);background:var(--ch);border-bottom:2px solid var(--k)}
+nav .mark{text-decoration:none;margin-right:auto;font-stretch:62%;font-weight:900;font-size:26px;background:var(--gr);color:var(--ch);border:2px solid var(--k);border-radius:8px;padding:0 10px;box-shadow:3px 3px 0 var(--sh);transform:rotate(-3deg)}
+nav .links{display:flex;flex-wrap:wrap;gap:0 22px}
+nav .links a{text-decoration:none;font-weight:700;padding:10px 0;font-size:15px}
+nav .links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--k);text-decoration:none;font-weight:800;font-size:16px;background:var(--w);color:var(--k);box-shadow:4px 4px 0 var(--sh);cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn.k{background:var(--k);color:var(--w)}
+.btn.br{background:var(--br);color:var(--k)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--k);outline-offset:4px}
+/* hero */
+.herob{background:var(--gr);color:var(--ch)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:24px max(5vw,16px) 72px;max-width:1340px;margin:0 auto;min-height:min(calc(100svh - 64px),820px)}
+.hero h1{font-size:clamp(64px,8.6vw,132px)}
+.hero .lead{max-width:30ch;margin:22px 0 28px}
+.props{position:relative;height:clamp(460px,50vw,640px);margin-top:60px}
+.lan{position:absolute;left:50%;top:60px;width:min(340px,82%);transform:translateX(-50%) rotate(4deg);transform-origin:50% 0;z-index:3}
+.lan .strap{position:absolute;left:50%;top:-220px;width:40px;height:228px;margin-left:-20px;background:var(--br);border-left:4px solid var(--k);border-right:4px solid var(--k);z-index:2}
+.lan .clip{position:absolute;left:50%;top:-14px;width:30px;height:30px;margin-left:-15px;border:3px solid var(--k);border-radius:6px 6px 10px 10px;background:#b9bbbd;z-index:4}
+.lan .clip::after{content:"";position:absolute;left:6px;right:6px;top:6px;height:8px;border-radius:3px;background:var(--k)}
+.pass{position:relative;width:100%;background:var(--w);color:var(--k);border-radius:22px;z-index:3;overflow:hidden;box-shadow:10px 10px 0 var(--sh)}
+.pass .hd{background:var(--k);color:var(--ch);padding:30px 20px 14px;font-weight:800;font-size:15px;position:relative;border-bottom:2px solid var(--k)}
+.pass .hd::before{content:"";position:absolute;left:50%;top:5px;width:60px;height:12px;margin-left:-30px;border-radius:6px;background:var(--acc);border:2px solid var(--k)}
+.pass .nm{font-stretch:62%;font-weight:900;font-size:104px;line-height:.85;padding:16px 20px 8px}
+.pass dl{margin:0;padding:6px 20px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.pass dt{font-weight:800}.pass dd{margin:0}
+.bc{display:flex;gap:2px;height:46px;margin:4px 20px 20px}.bc i{background:var(--k);display:block}
+.wrist{position:absolute;left:-2%;bottom:14%;width:64%;height:46px;background:var(--br);color:var(--k);border-radius:8px;transform:rotate(-12deg);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:900;font-stretch:75%;font-size:18px}
+.wrist i{width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--k);display:block}
+.stub{position:relative;background:var(--nd);color:var(--k);border-radius:12px;padding:16px 18px 16px 26px;font-weight:700;font-size:15px}
+.stub b{display:block;font-stretch:62%;font-weight:900;font-size:34px;line-height:1}
+.stub::before,.stub::after{content:"";position:absolute;top:50%;width:18px;height:26px;margin-top:-13px;background:inherit;border:2px solid var(--k)}
+.stub::before{left:-3px;border-left:0;border-radius:0 14px 14px 0;background:var(--bgc,var(--gr))}
+.stub::after{right:-3px;border-right:0;border-radius:14px 0 0 14px;background:var(--bgc,var(--gr))}
+.hero .stub{background:var(--ch);position:absolute;right:0;bottom:4%;width:210px;transform:rotate(10deg);z-index:4}
+.wrist,.bandlink,.btn.br,.tag:nth-child(2),#media .stub:nth-child(3),.lan .strap{background-image:var(--brush)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+.tag::before{background:var(--ch)}
+.tag:nth-child(4)::before{background:var(--acc)}
+/* about */
+#about{background:var(--ch);color:var(--k)}
+#about p{color:#3b3b3a}
+.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
+.tag{color:var(--k);border-radius:14px;padding:18px 20px 20px;background:var(--w)}
+.tag:nth-child(1){background:var(--gr);color:var(--ch);transform:rotate(-2deg)}.tag:nth-child(2){background:var(--br);transform:rotate(2deg)}.tag:nth-child(3){background:var(--w);transform:rotate(1.5deg)}.tag:nth-child(4){background:var(--ox);color:var(--ch);transform:rotate(-1.5deg)}
+.tag b{display:block;font-stretch:62%;font-weight:900;font-size:32px;line-height:1;margin-bottom:6px}
+.tag::before{content:"";display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--k);background:var(--ch);margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;align-items:start}
+/* media */
+#media{background:var(--gp);color:var(--ch)}
+#media .lead{color:#cfcac0}
+.stubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px 22px;margin-top:44px}
+#media .stub{--bgc:var(--gp);padding:22px 24px 22px 30px;font-weight:500}
+#media .stub b{font-size:clamp(34px,3vw,42px);margin-bottom:8px}
+#media .stub small{display:block;font-weight:800;font-size:13px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px dashed currentColor}
+#media .stub:nth-child(1){background:var(--ch);transform:rotate(-2deg)}#media .stub:nth-child(2){background:var(--ox);color:var(--ch);transform:rotate(1.5deg)}#media .stub:nth-child(3){background:var(--br);transform:rotate(-1deg)}#media .stub:nth-child(4){background:var(--gr);color:var(--ch);transform:rotate(2deg)}#media .stub:nth-child(5){background:var(--nd);transform:rotate(-1.5deg)}
+/* photos */
+#photos{background:var(--ox);color:var(--ch);overflow:hidden}
+.bandlink{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;background:var(--br);color:var(--k);border-radius:16px;padding:clamp(10px,2vw,22px) clamp(20px,3vw,40px);margin:10px -2vw 0;transform:rotate(-3deg);transition:transform .2s}
+.bandlink:hover{transform:rotate(-1deg)}
+.bandlink .w{font-stretch:62%;font-weight:900;font-size:clamp(80px,17vw,250px);line-height:.85}
+.bandlink .dots{display:flex;gap:10px;flex:none}.bandlink .dots i{width:clamp(14px,1.6vw,22px);aspect-ratio:1;border-radius:50%;background:var(--k);display:block}.bandlink .dots i:first-child{background:var(--acc)}
+.bandlink .go{flex:none;width:clamp(64px,9vw,120px);aspect-ratio:1;border-radius:50%;background:var(--w);border:2px solid var(--k);display:grid;place-items:center}
+.bandlink .go svg{width:50%}
+.prow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:clamp(40px,5vw,64px)}
+.prow p{margin:0;max-width:46ch}
+/* hello */
+#hello{background:var(--ch)}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.who li{background:var(--w);border:2px solid var(--k);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--sh)}
+.who li:nth-child(2){background:var(--br);transform:rotate(-2deg)}.who li:nth-child(3){background:var(--gr);color:var(--ch);transform:rotate(2deg)}
+form{background:var(--w);border-radius:22px;padding:0 0 clamp(20px,3vw,28px);display:grid;gap:16px;overflow:hidden}
+form .fh{background:var(--gr);color:var(--ch);padding:16px clamp(20px,3vw,28px);font-weight:800;border-bottom:2px solid var(--k);display:flex;justify-content:space-between;gap:12px}
+form .in{display:grid;gap:16px;padding:0 clamp(20px,3vw,28px)}
+label{display:grid;gap:6px;font-size:14px;font-weight:800}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--k);background:#fff;border:2px solid var(--k);border-radius:10px;padding:11px 12px;min-height:50px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.msg{display:none;font-weight:700;background:var(--br);border:2px solid var(--k);border-radius:10px;padding:12px 14px}
+.msg.on{display:block}
+footer{background:var(--k);color:var(--ch);border-top:2px solid var(--k)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+footer .big{font-stretch:62%;font-weight:900;font-size:clamp(90px,15vw,210px);line-height:.8;display:flex;align-items:flex-start;gap:18px}
+footer .big span{font-stretch:75%;font-size:16px;line-height:1.1;background:var(--br);color:var(--k);border:2px solid var(--ch);border-radius:999px;padding:8px 14px;transform:rotate(-8deg);margin-top:10px;white-space:nowrap}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:right;font-weight:600}
+footer .sm{font-weight:400;font-size:14px;color:#bbb}
+@media(max-width:860px){.two,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-bottom:40px}.props{height:540px;margin-top:90px;max-width:560px;width:100%;justify-self:center}.lan .strap{top:-120px;height:128px;border-top:4px solid var(--k);border-radius:20px 20px 0 0}.wrist{bottom:auto;top:10px;left:-4%;width:52%;transform:rotate(-8deg)}}
+@media(max-width:440px){.props{height:520px}.lan{width:88%}.pass .nm{font-size:88px}.hero .stub{bottom:0;right:-2%}.wrist{width:58%;left:-6%;font-size:15px}}
+@media(max-width:600px){nav{flex-wrap:nowrap;gap:14px}nav .mark{font-size:22px;flex:none}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:0 16px;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{font-size:14px;white-space:nowrap;flex:none}nav .links a.ext,nav .lg{display:none}nav .links{gap:0 14px}.tags,.pair{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}footer ul{text-align:left}.bandlink .dots{display:none}.hero .stub{width:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bandlink{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="mark" href="#top">SS96</a>
+  <div class="links"><a href="#about">About</a><a href="#media"><span class="lg">SS96 </span>Media</a><a href="#photos">Photos</a><a href="#hello">Say hello</a><a class="ext" href="https://www.shihan.co.nz" target="_blank" rel="noopener">shihan.co.nz</a></div>
+</nav>
+
+<div class="herob"><header class="hero" id="top">
+  <div>
+    <h1 class="cond">See you at the next meet.</h1>
+    <p class="lead">A personal perspective on automotive culture, captured through a creative lens.</p>
+    <div class="btns"><a class="btn br" href="#photos">See the photos</a><a class="btn" href="#hello">Say hello</a></div>
+  </div>
+  <div class="props" aria-hidden="true">
+    <div class="lan"><div class="strap"></div><span class="clip"></span>
+    <div class="pass obj">
+      <div class="hd">All access pass</div>
+      <div class="nm">SS96</div>
+      <dl><dt>Name</dt><dd>Shihan</dd><dt>Drives</dt><dd>Toyota GT86</dd><dt>Role</dt><dd>Car person with a camera</dd><dt>Base</dt><dd>Waikato, New Zealand</dd></dl>
+      <div class="bc" id="bc"></div>
+    </div></div>
+    <div class="wrist obj"><span>Car club track day</span><i></i></div>
+    <div class="stub obj"><b>Admit one</b>Sunday morning meet</div>
+  </div>
+</header></div>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <h2 class="cond">It started with the cars.</h2>
+    <div>
+      <p class="lead">Kia ora, āyubōwan. I'm Shihan. I grew up in Sri Lanka, I call Aotearoa home now, and cars have always been my biggest passion. SS96 is my personal creative space, and photography is how I've started sharing it.</p>
+      <p>I'm still learning behind the camera, and that's half the fun. I drive a GT86, get out on track with my car club, and go to meets and late night drives because I love being there. I photograph whatever catches my eye.</p>
+      <div class="tags">
+        <div class="tag obj"><b>Atmosphere</b>The light, the weather, the place. How it felt to be there.</div>
+        <div class="tag obj"><b>Details</b>Badges, stitching, stone chips. The small things that tell a car's history.</div>
+        <div class="tag obj"><b>Character</b>Every car has a personality. I try to catch it.</div>
+        <div class="tag obj"><b>Story</b>Who built it, why, and what it took. I love hearing these as much as shooting them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="media">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="cond">SS96 Media</h2>
+      <p class="lead">For people who believe cars have soul. Meets, motorsport, builds and the cars that stop me in my tracks, shared as I go.</p>
+    </div>
+    <div class="stubs">
+      <div class="stub obj"><small>Admit one</small><b>Car meets</b>Morning meets, cruises and club days. The cars, the crowd and the chats.</div>
+      <div class="stub obj"><small>Pit lane</small><b>Motorsport</b>Track days and race weekends, from the fence line and the pits when I can get in.</div>
+      <div class="stub obj"><small>Garage access</small><b>Builds</b>Project cars and the people pouring their weekends into them.</div>
+      <div class="stub obj"><small>Rare find</small><b>Unique vehicles</b>Rare, original or just plain unusual. Cars I don't want to forget.</div>
+      <div class="stub obj"><small>Late entry</small><b>Moments</b>Rain on paint, a late drive home, a key handed over. The in-between bits.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="photos">
+  <div class="wrap">
+    <a class="bandlink obj" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener" aria-label="Open the SS96 photo portfolio">
+      <span class="dots" aria-hidden="true"><i></i><i></i></span>
+      <span class="w">Photos</span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10,30 L30,10 M14,10 L30,10 L30,26" fill="none" stroke="#0b0b0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <div class="prow">
+      <p class="lead">Everything I shoot goes up on my portfolio first. Meets, track days, builds and whatever stops me in my tracks.</p>
+      <div class="btns"><a class="btn" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">ss96media.myportfolio.com</a><a class="btn br" href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener">Instagram @ss96media</a><a class="btn br" href="https://www.facebook.com/ss96media" target="_blank" rel="noopener">Facebook @ss96media</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hello">
+  <div class="wrap two">
+    <div>
+      <h2 class="cond">Say hello</h2>
+      <p class="lead" style="margin-top:20px">If you own something special, you're building something, you run a meet, or you just want to talk cars, I'd love to hear from you.</p>
+      <p>Always keen to collaborate, and open to paid shoots if it's a good fit. Or just email hello@shihan.co.nz.</p>
+      <p>More about me at <a href="https://www.shihan.co.nz" target="_blank" rel="noopener"><b>shihan.co.nz</b></a>.</p>
+      <ul class="who"><li>Your car or build</li><li>Meets and events</li><li>Creative collabs</li><li>Just talking cars</li></ul>
+    </div>
+    <form id="form" class="obj" novalidate>
+      <div class="fh"><span><span class="dot"></span>Entry form</span><span>SS96</span></div>
+      <div class="in">
+        <div class="pair">
+          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="pair">
+          <label for="f-kind">What is it about?<select id="f-kind" name="kind"><option>My car or build</option><option>A meet or event</option><option>A collab idea</option><option>Just saying hi</option></select></label>
+          <label for="f-car">Your car (optional)<input id="f-car" name="car" placeholder="e.g. 1991 coupe"></label>
+        </div>
+        <label for="f-msg">Message<textarea id="f-msg" name="msg" required></textarea></label>
+        <button class="btn k" type="submit" style="justify-self:start">Send</button>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="big">SS96<span>Cars have soul</span></div>
+    <ul>
+      <li><a href="#about">About</a></li><li><a href="#media">SS96 Media</a></li><li><a href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">Portfolio</a></li><li><a href="#hello">Say hello</a></li>
+      <li><a href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener">Instagram @ss96media</a></li><li><a href="https://www.facebook.com/ss96media" target="_blank" rel="noopener">Facebook @ss96media</a></li><li><a href="https://www.shihan.co.nz" target="_blank" rel="noopener">shihan.co.nz</a></li><li><a href="mailto:hello@shihan.co.nz">hello@shihan.co.nz</a></li>
+      <li class="sm">&copy; 2026 SS96, New Zealand</li>
+    </ul>
+  </div>
+</footer>
+<script>
+{
+let s=96;const r=()=>(s=s*16807%2147483647)/2147483647;
+document.getElementById('bc').innerHTML=Array.from({length:36},()=>`<i style="width:${1+Math.floor(r()*4)}px"></i>`).join('');
+const form=document.getElementById('form'),msg=document.getElementById('msg');
+form.addEventListener('submit',e=>{e.preventDefault();
+ const bad=[...form.querySelectorAll('[required]')].find(f=>!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value)));
+ msg.classList.add('on');
+ if(bad){msg.textContent='Please fill in your '+bad.closest('label').firstChild.textContent.trim().toLowerCase()+'.';bad.focus();return}
+ msg.textContent='Thanks, '+form.elements.name.value.trim()+'. This is still a draft site, so nothing was sent yet. Email hello@shihan.co.nz in the meantime.';});
+}
+</script>
+</body>
+</html>
