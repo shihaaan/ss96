@@ -74,6 +74,9 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
 .lan .clip::after{content:"";position:absolute;left:6px;right:6px;top:6px;height:8px;border-radius:3px;background:var(--k)}
 .pass{position:relative;width:100%;background:var(--w);color:var(--k);border-radius:22px;z-index:3;overflow:hidden;box-shadow:10px 10px 0 var(--sh)}
 .pass .hd{background:var(--k);color:var(--ch);padding:30px 20px 14px;font-weight:800;font-size:15px;position:relative;border-bottom:2px solid var(--k)}
+.pass .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pass .hd .no{font-stretch:75%;font-weight:900;letter-spacing:.06em;color:var(--nd);white-space:nowrap}
+.why{font-size:15px;color:var(--ox);border-left:3px solid var(--acc);padding-left:12px}
+.why b{color:var(--k)}
 .pass .hd::before{content:"";position:absolute;left:50%;top:5px;width:60px;height:12px;margin-left:-30px;border-radius:6px;background:var(--acc);border:2px solid var(--k)}
 .pass .nm{font-stretch:62%;font-weight:900;font-size:104px;line-height:.85;padding:16px 20px 8px}
 .pass dl{margin:0;padding:6px 20px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
@@ -178,7 +181,7 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
   <div class="props">
     <div class="lan"><div class="strap" aria-hidden="true"></div><span class="clip" aria-hidden="true"></span>
     <div class="pass obj">
-      <div class="hd">All access pass</div>
+      <div class="hd"><span>All access pass</span><span class="no">No. 96</span></div>
       <div class="nm">SS96</div>
       <dl><dt>Name</dt><dd>Shihan</dd><dt>Drives</dt><dd>GT86</dd><dt>Role</dt><dd>Rookie on the grid</dd><dt>Base</dt><dd>Hamilton, Waikato</dd></dl>
       <div class="pf"><div class="bc" id="bc" aria-hidden="true"></div><a class="url" href="https://www.shihan.co.nz" target="_blank" rel="noopener">shihan.co.nz<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -194,6 +197,7 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
     <div>
       <p class="lead">Kia ora, āyubōwan. I'm Shihan. I grew up in Sri Lanka, I call Aotearoa home now, and cars have always been my biggest passion. SS96 is my personal creative space, and photography is how I've started sharing it.</p>
       <p>I'm still learning behind the camera, and that's half the fun. I drive a GT86 and love track days, car meets and late night drives, mostly for the joy of being there. I photograph whatever catches my eye.</p>
+      <p class="why"><b>Why SS96?</b> It's my initials, Shihan Sabir, and the year I was born, '96. Think LH44 or MM93, just a lot slower.</p>
       <div class="tags">
         <div class="tag obj"><b>Atmosphere</b>The light, the weather, the place. How it felt to be there.</div>
         <div class="tag obj"><b>Details</b>Badges, stitching, stone chips. The small things that tell a car's history.</div>
