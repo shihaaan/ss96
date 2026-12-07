@@ -56,7 +56,13 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
 .pass .nm{font-stretch:62%;font-weight:900;font-size:104px;line-height:.85;padding:16px 20px 8px}
 .pass dl{margin:0;padding:6px 20px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
 .pass dt{font-weight:800}.pass dd{margin:0}
-.bc{display:flex;gap:2px;height:46px;margin:4px 20px 20px}.bc i{background:var(--k);display:block}
+.pf{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 20px 20px}
+.bc{display:flex;gap:2px;height:46px;margin:0;flex:0 1 auto;overflow:hidden}
+.pf .url{position:relative;flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap;line-height:1;text-decoration:none;color:var(--ch);background:var(--k);border:2px solid var(--k);border-radius:999px;padding:6px 10px 6px 12px;box-shadow:2px 2px 0 var(--sh);transition:background .15s,transform .15s}
+.pf .url svg{width:11px;height:11px;flex:none}
+.pf .url::after{content:"";position:absolute;inset:-8px}
+.pf .url:hover{background:var(--acc);transform:translate(-1px,-1px)}
+.pf .url:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.bc i{background:var(--k);display:block}
 .wrist{position:absolute;left:-2%;bottom:14%;width:64%;height:46px;background:var(--br);color:var(--k);border-radius:8px;transform:rotate(-12deg);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:900;font-stretch:75%;font-size:18px}
 .wrist i{width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--k);display:block}
 .stub{position:relative;background:var(--nd);color:var(--k);border-radius:12px;padding:16px 18px 16px 26px;font-weight:700;font-size:15px}
@@ -116,8 +122,8 @@ footer .big{font-stretch:62%;font-weight:900;font-size:clamp(90px,15vw,210px);li
 footer .big span{font-stretch:75%;font-size:16px;line-height:1.1;background:var(--br);color:var(--k);border:2px solid var(--ch);border-radius:999px;padding:8px 14px;transform:rotate(-8deg);margin-top:10px;white-space:nowrap}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:right;font-weight:600}
 footer .sm{font-weight:400;font-size:14px;color:#bbb}
-@media(max-width:860px){.two,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-bottom:40px}.props{height:540px;margin-top:90px;max-width:560px;width:100%;justify-self:center}.lan .strap{top:-120px;height:128px;border-top:4px solid var(--k);border-radius:20px 20px 0 0}.wrist{bottom:auto;top:10px;left:-4%;width:52%;transform:rotate(-8deg)}}
-@media(max-width:440px){.props{height:520px}.lan{width:88%}.pass .nm{font-size:88px}.hero .stub{bottom:0;right:-2%}.wrist{width:58%;left:-6%;font-size:15px}}
+@media(max-width:860px){.pf{flex-direction:row-reverse}.two,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;padding-bottom:40px}.props{height:540px;margin-top:90px;max-width:560px;width:100%;justify-self:center}.lan .strap{top:-120px;height:128px;border-top:4px solid var(--k);border-radius:20px 20px 0 0}.wrist{bottom:auto;top:10px;left:-4%;width:52%;transform:rotate(-8deg)}}
+@media(max-width:440px){.pf{gap:18px}.props{height:520px}.lan{width:88%}.pass .nm{font-size:88px}.hero .stub{bottom:0;right:-2%}.wrist{width:58%;left:-6%;font-size:15px}}
 @media(max-width:600px){nav{flex-wrap:nowrap;gap:14px}nav .mark{font-size:22px;flex:none}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:0 16px;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{font-size:14px;white-space:nowrap;flex:none}nav .links a.ext,nav .lg{display:none}nav .links{gap:0 14px}.tags,.pair{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}footer ul{text-align:left}.bandlink .dots{display:none}.hero .stub{width:180px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bandlink{transition:none}}
 </style>
@@ -134,16 +140,16 @@ footer .sm{font-weight:400;font-size:14px;color:#bbb}
     <p class="lead">A personal perspective on automotive culture, captured through a creative lens.</p>
     <div class="btns"><a class="btn br" href="#photos">See the photos</a><a class="btn" href="#hello">Say hello</a></div>
   </div>
-  <div class="props" aria-hidden="true">
-    <div class="lan"><div class="strap"></div><span class="clip"></span>
+  <div class="props">
+    <div class="lan"><div class="strap" aria-hidden="true"></div><span class="clip" aria-hidden="true"></span>
     <div class="pass obj">
       <div class="hd">All access pass</div>
       <div class="nm">SS96</div>
       <dl><dt>Name</dt><dd>Shihan</dd><dt>Drives</dt><dd>Toyota GT86</dd><dt>Role</dt><dd>Car person with a camera</dd><dt>Base</dt><dd>Waikato, New Zealand</dd></dl>
-      <div class="bc" id="bc"></div>
+      <div class="pf"><div class="bc" id="bc" aria-hidden="true"></div><a class="url" href="https://www.shihan.co.nz" target="_blank" rel="noopener">shihan.co.nz<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div></div>
-    <div class="wrist obj"><span>Car club track day</span><i></i></div>
-    <div class="stub obj"><b>Admit one</b>Sunday morning meet</div>
+    <div class="wrist obj" aria-hidden="true"><span>Car club track day</span><i></i></div>
+    <div class="stub obj" aria-hidden="true"><b>Admit one</b>Sunday morning meet</div>
   </div>
 </header></div>
 
