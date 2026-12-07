@@ -163,6 +163,44 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
 @media(max-width:380px){.pass dl{font-size:13px;gap:4px 10px}.wrist{font-size:14px;width:66%}}
 @media(max-width:340px){.props{height:546px}.wrist{font-size:12.5px;width:70%;gap:8px}}
 @media(max-width:600px){nav{flex-wrap:nowrap;gap:14px}nav .mark{font-size:22px;flex:none}nav .links{flex-wrap:nowrap;overflow-x:auto;gap:0 16px;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{font-size:14px;white-space:nowrap;flex:none}nav .links a.ext,nav .lg{display:none}nav .links{gap:0 14px}.tags,.pair{grid-template-columns:minmax(0,1fr)}.bandlink .dots{display:none}.hero .stub{width:180px}}
+
+/* photography */
+img{display:block;max-width:100%;height:auto}
+.sph{display:block;aspect-ratio:3/2;border:2px solid var(--k);border-radius:8px;overflow:hidden;margin:0 0 16px;background:var(--gr)}
+.sph img{width:100%;height:100%;object-fit:cover}
+#media .stub:nth-child(4) .sph img{object-position:50% 78%}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:clamp(44px,5vw,72px)}
+.print{display:block;text-decoration:none;background:var(--w);color:var(--k);border-radius:6px;padding:12px 12px 0;transition:transform .2s}
+.print:nth-child(1){transform:rotate(-2.5deg)}.print:nth-child(2){transform:rotate(1.5deg) translateY(18px)}.print:nth-child(3){transform:rotate(-1deg)}
+.print:hover{transform:rotate(0) translateY(-4px)}
+.print .pi{display:block;aspect-ratio:3/2;overflow:hidden;border:2px solid var(--k);background:var(--gr)}
+.print .pi img{width:100%;height:100%;object-fit:cover}
+.print .pc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 2px 14px;font-weight:700;font-size:14px}
+.print .pc b{font-stretch:62%;font-weight:900;font-size:26px;line-height:1}
+.print .pc span{color:var(--nd);white-space:nowrap}
+.print:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.ptitle{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:clamp(52px,6vw,84px);font-weight:800}
+.ptitle span{font-size:14px;color:#b9bbbd}
+@media(max-width:860px){.prints{grid-template-columns:minmax(0,1fr);max-width:480px}.print:nth-child(2){transform:rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.print{transition:none}}
+
+.hprint{position:absolute;right:-3%;top:-10px;width:66%;margin:0;background:var(--w);padding:10px 10px 0;border-radius:6px;transform:rotate(6deg);z-index:1}
+.hprint img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-position:62% 50%;border:2px solid var(--k)}
+.hprint figcaption{font-weight:900;font-stretch:75%;font-size:15px;color:var(--k);padding:8px 2px 10px;text-align:right}
+.lan{left:38%}
+.strip{background:var(--k);padding:16px 0 18px;border-top:2px solid var(--k);overflow:hidden;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 14px,var(--ch) 14px 26px,transparent 26px 40px);opacity:.9;border-radius:2px}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.strip .edge{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:space-around;margin:0;max-width:none;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--acc);opacity:0;pointer-events:none}
+.frames{list-style:none;margin:10px 0;padding:0 max(5vw,16px);display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,300px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.frames::-webkit-scrollbar{display:none}
+.frames li{position:relative;scroll-snap-align:start}
+.fi{display:block;aspect-ratio:3/2;overflow:hidden;border-radius:3px;background:var(--gr)}
+.fi img{width:100%;height:100%;object-fit:cover}
+.fn{position:absolute;left:8px;top:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--w);background:rgba(11,11,12,.7);border-radius:4px;padding:1px 6px}
+.frames li:nth-child(3) .fn{background:var(--acc)}
+@media(max-width:860px){.hprint{width:58%;right:-2%;top:-60px}.lan{left:42%}}
+@media(max-width:440px){.hprint{width:60%;top:-70px;right:0}.lan{left:50%}.frames{grid-auto-columns:62vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bandlink{transition:none}}
 </style>
 </head>
@@ -179,6 +217,7 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
     <div class="btns"><a class="btn br" href="#photos">See the photos</a><a class="btn" href="#hello">Say hello</a></div>
   </div>
   <div class="props">
+    <figure class="hprint obj"><img src="photos/rx7.jpg" srcset="photos/rx7-s.jpg 640w, photos/rx7.jpg 1200w" sizes="(max-width:860px) 70vw, 380px" width="1200" height="800" alt="A red RX-7 parked beside a white Silvia at a car meet" fetchpriority="high" decoding="async"><figcaption>CLUBFEST 2026</figcaption></figure>
     <div class="lan"><div class="strap" aria-hidden="true"></div><span class="clip" aria-hidden="true"></span>
     <div class="pass obj">
       <div class="hd"><span>All access pass</span><span class="no">#96</span></div>
@@ -190,6 +229,8 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
     <div class="stub obj" aria-hidden="true"><b>Admit one</b>Sunday morning meet</div>
   </div>
 </header></div>
+
+<section class="strip" aria-label="Recent shots from SS96 MEDIA"><p class="edge" aria-hidden="true"><span>SS96 MEDIA</span><span>CLUBFEST 2026</span><span>SS96 MEDIA</span></p><ul class="frames"><li><span class="fi"><img src="photos/orange.jpg" srcset="photos/orange-s.jpg 640w, photos/orange.jpg 1200w" sizes="(max-width:600px) 62vw, 260px" width="1200" height="800" alt="An orange G35 coupe side on" loading="lazy" decoding="async"></span><span class="fn">1A</span></li><li><span class="fi"><img src="photos/evox.jpg" srcset="photos/evox-s.jpg 640w, photos/evox.jpg 1200w" sizes="(max-width:600px) 62vw, 260px" width="1200" height="800" alt="A red Evo X between a yellow Urus and a row of cars" loading="lazy" decoding="async"></span><span class="fn">2A</span></li><li><span class="fi"><img src="photos/lambo.jpg" srcset="photos/lambo-s.jpg 640w, photos/lambo.jpg 1200w" sizes="(max-width:600px) 62vw, 260px" width="1200" height="800" alt="A matte grey Huracan" loading="lazy" decoding="async"></span><span class="fn">3A</span></li><li><span class="fi"><img src="photos/r33.jpg" srcset="photos/r33-s.jpg 640w, photos/r33.jpg 1200w" sizes="(max-width:600px) 62vw, 260px" width="1200" height="800" alt="A silver Skyline R33 from behind" loading="lazy" decoding="async"></span><span class="fn">4A</span></li><li><span class="fi"><img src="photos/audi.jpg" srcset="photos/audi-s.jpg 640w, photos/audi.jpg 1200w" sizes="(max-width:600px) 62vw, 260px" width="1200" height="800" alt="A white Audi S3 with its bonnet up" loading="lazy" decoding="async"></span><span class="fn">5A</span></li><li><span class="fi"><img src="photos/club.jpg" srcset="photos/club-s.jpg 640w, photos/club.jpg 1280w" sizes="(max-width:600px) 62vw, 260px" width="1280" height="720" alt="A purple Silvia and a red Silvia under a motorsport tent" loading="lazy" decoding="async"></span><span class="fn">6A</span></li><li><span class="fi"><img src="photos/merc.jpg" srcset="photos/merc-s.jpg 640w, photos/merc.jpg 1280w" sizes="(max-width:600px) 62vw, 260px" width="1280" height="720" alt="A widebody Mercedes 190E on the start line" loading="lazy" decoding="async"></span><span class="fn">7A</span></li></ul></section>
 
 <section class="band" id="about">
   <div class="wrap two">
@@ -215,11 +256,11 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
       <p class="lead">For people who believe cars have soul. Meets, motorsport, builds and the cars that stop me in my tracks, shared as I go.</p>
     </div>
     <div class="stubs">
-      <div class="stub obj"><small>Admit one</small><b>Car meets</b>Morning meets, cruises and club days. The cars, the crowd and the chats.</div>
-      <div class="stub obj"><small>Pit lane</small><b>Motorsport</b>Track days and race weekends, from the fence line and the pits when I can get in.</div>
-      <div class="stub obj"><small>Garage access</small><b>Builds</b>Project cars and the people pouring their weekends into them.</div>
-      <div class="stub obj"><small>Rare find</small><b>Unique vehicles</b>Rare, original or just plain unusual. Cars I don't want to forget.</div>
-      <div class="stub obj"><small>Late entry</small><b>Moments</b>Rain on paint, a late drive home, a key handed over. The in-between bits.</div>
+      <div class="stub obj"><span class="sph"><img src="photos/civic.jpg" srcset="photos/civic-s.jpg 640w, photos/civic.jpg 1200w" sizes="(max-width:600px) 80vw, 240px" width="1200" height="800" alt="A green Civic at a car meet" loading="lazy" decoding="async"></span><small>Admit one</small><b>Car meets</b>Morning meets, cruises and club days. The cars, the crowd and the chats.</div>
+      <div class="stub obj"><span class="sph"><img src="photos/s15.jpg" srcset="photos/s15-s.jpg 640w, photos/s15.jpg 1200w" sizes="(max-width:600px) 80vw, 240px" width="1200" height="800" alt="A blue Silvia under a motorsport team tent" loading="lazy" decoding="async"></span><small>Pit lane</small><b>Motorsport</b>Track days and race weekends, from the fence line and the pits when I can get in.</div>
+      <div class="stub obj"><span class="sph"><img src="photos/r34.jpg" srcset="photos/r34-s.jpg 640w, photos/r34.jpg 1200w" sizes="(max-width:600px) 80vw, 240px" width="1200" height="800" alt="A Skyline R34 with its bonnet up" loading="lazy" decoding="async"></span><small>Garage access</small><b>Builds</b>Project cars and the people pouring their weekends into them.</div>
+      <div class="stub obj"><span class="sph"><img src="photos/mercp.jpg" srcset="photos/mercp-s.jpg 640w, photos/mercp.jpg 800w" sizes="(max-width:600px) 80vw, 240px" width="800" height="1000" alt="A widebody Mercedes 190E" loading="lazy" decoding="async"></span><small>Rare find</small><b>Unique vehicles</b>Rare, original or just plain unusual. Cars I don't want to forget.</div>
+      <div class="stub obj"><span class="sph"><img src="photos/sung.jpg" srcset="photos/sung-s.jpg 640w, photos/sung.jpg 1280w" sizes="(max-width:600px) 80vw, 240px" width="1280" height="720" alt="A red coupe rolling through a crowd" loading="lazy" decoding="async"></span><small>Late entry</small><b>Moments</b>Rain on paint, a late drive home, a key handed over. The in-between bits.</div>
     </div>
   </div>
 </section>
@@ -231,6 +272,8 @@ footer .big{position:relative;width:fit-content;font-stretch:62%;font-weight:900
       <span class="w">Photos</span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10,30 L30,10 M14,10 L30,10 L30,26" fill="none" stroke="#0b0b0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
+    <div class="ptitle"><span class="lead" style="font-size:clamp(19px,1.9vw,23px)">Latest sets</span><span>Tap a print to see the full set</span></div>
+    <div class="prints"><a class="print obj" href="https://ss96media.myportfolio.com/clubfest-2026" target="_blank" rel="noopener"><span class="pi"><img src="photos/club.jpg" srcset="photos/club-s.jpg 640w, photos/club.jpg 1280w" sizes="(max-width:600px) 88vw, 400px" width="1280" height="720" alt="Cars lined up at CLUBFEST 2026" loading="lazy" decoding="async"></span><span class="pc"><b>CLUBFEST 2026</b><span>2026</span></span></a><a class="print obj" href="https://ss96media.myportfolio.com/mercedes-190e" target="_blank" rel="noopener"><span class="pi"><img src="photos/merc.jpg" srcset="photos/merc-s.jpg 640w, photos/merc.jpg 1280w" sizes="(max-width:600px) 88vw, 400px" width="1280" height="720" alt="A widebody Mercedes 190E on the start line" loading="lazy" decoding="async"></span><span class="pc"><b>Mercedes 190E</b><span>2026</span></span></a><a class="print obj" href="https://ss96media.myportfolio.com/meet-greet-sung-kang" target="_blank" rel="noopener"><span class="pi"><img src="photos/sung.jpg" srcset="photos/sung-s.jpg 640w, photos/sung.jpg 1280w" sizes="(max-width:600px) 88vw, 400px" width="1280" height="720" alt="A red coupe rolling through the crowd at the Sung Kang meet and greet" loading="lazy" decoding="async"></span><span class="pc"><b>Meet &amp; Greet | Sung Kang</b><span>2026</span></span></a></div>
     <div class="prow">
       <p class="lead">Everything I shoot goes up on my portfolio first. Meets, track days, builds and whatever stops me in my tracks.</p>
       <div class="btns"><a class="btn" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">ss96media.myportfolio.com</a><a class="btn br" href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener">Instagram @ss96media</a><a class="btn br" href="https://www.facebook.com/ss96media" target="_blank" rel="noopener">Facebook @ss96media</a></div>
