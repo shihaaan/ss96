@@ -217,6 +217,17 @@ img{display:block;max-width:100%;height:auto}
  .hero .stub{top:auto;bottom:2%;right:0}
 }
 @media(max-width:440px){.hero .props{height:520px}.hero .lan{width:88%}.hero .wrist{width:62%;left:0}.hero .stub{right:-2%}.bandlink .w.fill{-webkit-text-stroke:1.5px var(--k)}}
+
+.mail{background:var(--w);border-radius:22px;overflow:hidden;align-self:start}
+.mail .fh{background:var(--gr);color:var(--ch);padding:16px clamp(20px,3vw,28px);font-weight:800;border-bottom:2px solid var(--k);display:flex;justify-content:space-between;gap:12px}
+.mail .in{padding:clamp(22px,3vw,32px) clamp(20px,3vw,28px) clamp(24px,3vw,32px)}
+.mail .ml{margin:0 0 6px;font-weight:800;font-size:14px}
+.mail .addr{display:inline-block;font-stretch:62%;font-weight:900;font-size:clamp(38px,4.6vw,64px);line-height:1;color:var(--k);text-decoration:none;overflow-wrap:anywhere;border-bottom:4px solid var(--acc);padding-bottom:4px}
+.mail .addr:hover{color:var(--acc)}
+.mail .hint{margin:18px 0 22px;color:#3b3b3a}
+.mail button.btn{font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.mail .msg{display:block;min-height:1.5em;margin:14px 0 0;background:none;border:0;padding:0;font-size:14px;font-weight:700}
+@media(min-width:861px){#about .two{align-items:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bandlink{transition:none}}
 </style>
 </head>
@@ -251,7 +262,7 @@ img{display:block;max-width:100%;height:auto}
 
 <section class="band" id="about">
   <div class="wrap two">
-    <h2 class="cond">It started with the cars.</h2>
+    <h2 class="cond">Two islands, one obsession.</h2>
     <div>
       <p class="lead">Kia ora, āyubōwan. I'm Shihan. I grew up in Sri Lanka, I call Aotearoa home now, and cars have always been my biggest passion. SS96 is my personal creative space, and photography is how I've started sharing it.</p>
       <p>I'm still learning behind the camera, and that's half the fun. I drive a GT86 and love track days, car meets and late night drives, mostly for the joy of being there. I photograph whatever catches my eye.</p>
@@ -303,26 +314,20 @@ img{display:block;max-width:100%;height:auto}
     <div>
       <h2 class="cond">Say hello</h2>
       <p class="lead" style="margin-top:20px">If you own something special, you're building something, you run a meet, or you just want to talk cars, I'd love to hear from you.</p>
-      <p>Always keen to collaborate, and open to paid shoots if it's a good fit. Or just email hello@shihan.co.nz.</p>
+      <p>Always keen to collaborate, and open to paid shoots if it's a good fit.</p>
       <p>More about me at <a href="https://www.shihan.co.nz" target="_blank" rel="noopener"><b>shihan.co.nz</b></a>.</p>
       <ul class="who"><li>Your car or build</li><li>Meets and events</li><li>Creative collabs</li><li>Just talking cars</li></ul>
     </div>
-    <form id="form" class="obj" novalidate>
-      <div class="fh"><span><span class="dot"></span>Entry form</span><span>SS96</span></div>
+    <div class="mail obj">
+      <div class="fh"><span><span class="dot"></span>Drop me a line</span><span>SS96</span></div>
       <div class="in">
-        <div class="pair">
-          <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
-          <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-        </div>
-        <div class="pair">
-          <label for="f-kind">What is it about?<select id="f-kind" name="kind"><option>My car or build</option><option>A meet or event</option><option>A collab idea</option><option>Just saying hi</option></select></label>
-          <label for="f-car">Your car (optional)<input id="f-car" name="car" placeholder="e.g. 1991 coupe"></label>
-        </div>
-        <label for="f-msg">Message<textarea id="f-msg" name="msg" required></textarea></label>
-        <button class="btn k" type="submit" style="justify-self:start">Send</button>
-        <div class="msg" id="msg" role="status"></div>
+        <p class="ml">Email me at</p>
+        <a class="addr" href="mailto:hello@shihan.co.nz?subject=Hello%20from%20ss96.co.nz">hello@shihan.co.nz</a>
+        <p class="hint">Tell me a bit about you, your car or your idea. I'll get back to you.</p>
+        <div class="btns"><a class="btn k" href="mailto:hello@shihan.co.nz?subject=Hello%20from%20ss96.co.nz">Send an email</a><button class="btn" type="button" id="copy">Copy address</button></div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </div>
-    </form>
+    </div>
   </div>
 </section>
 
@@ -355,12 +360,10 @@ img{display:block;max-width:100%;height:auto}
 {
 let s=96;const r=()=>(s=s*16807%2147483647)/2147483647;
 document.getElementById('bc').innerHTML=Array.from({length:36},()=>`<i style="width:${1+Math.floor(r()*4)}px"></i>`).join('');
-const form=document.getElementById('form'),msg=document.getElementById('msg');
-form.addEventListener('submit',e=>{e.preventDefault();
- const bad=[...form.querySelectorAll('[required]')].find(f=>!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value)));
- msg.classList.add('on');
- if(bad){msg.textContent='Please fill in your '+bad.closest('label').firstChild.textContent.trim().toLowerCase()+'.';bad.focus();return}
- msg.textContent='Thanks, '+form.elements.name.value.trim()+'. This is still a draft site, so nothing was sent yet. Email hello@shihan.co.nz in the meantime.';});
+const cp=document.getElementById('copy'),msg=document.getElementById('msg');
+cp.addEventListener('click',async()=>{const a='hello@shihan.co.nz';
+ try{await navigator.clipboard.writeText(a);msg.textContent='Copied. Paste it into your email app.'}
+ catch(e){msg.textContent='Copy didn\'t work here, but the address is '+a+'.'}});
 }
 </script>
 <script>
