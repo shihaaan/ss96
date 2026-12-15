@@ -273,6 +273,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
 @media(max-width:400px){.ft{grid-template-columns:minmax(0,1fr)}}
 
 /* a11y + motion */
+[tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .ad :focus-visible,.about :focus-visible,footer :focus-visible{outline-color:var(--paper)}
 .skip{position:absolute;left:-9999px}
@@ -520,6 +521,17 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
   document.addEventListener('click',function(e){if(mn.classList.contains('open')&&!e.target.closest('.mast'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){setMenu(false);mb.focus()}});
   matchMedia('(min-width:761px)').addEventListener('change',function(e){if(e.matches)setMenu(false)});
+  /* in-page links: scroll to the section without adding #name to the address bar */
+  var sm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  document.addEventListener('click',function(e){
+    var l=e.target.closest('a[href^="#"]');if(!l||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var id=l.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(!t)return;
+    e.preventDefault();
+    if(id==='top')window.scrollTo({top:0,behavior:sm});else t.scrollIntoView({behavior:sm,block:'start'});
+    if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+    t.focus({preventScroll:true});
+  });
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   var cp=document.getElementById('copy'),msg=document.getElementById('msg'),a='hello@ss96.co.nz';
   cp.addEventListener('click',function(){
     if(navigator.clipboard){navigator.clipboard.writeText(a).then(function(){msg.textContent='Copied. Paste it into your email app.'},function(){msg.textContent='Copy didn\'t work here. The address is '+a+'.'})}
