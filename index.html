@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SS96. See you at the next meet.</title>
-<meta name="description" content="SS96 is Shihan's personal take on car culture in the Waikato. Meets, track days, builds and late night drives, photographed as they happen.">
+<meta name="description" content="SS96 is Shihan's personal take on car culture across Aotearoa New Zealand. Meets, track days, builds and late night drives, photographed as they happen.">
 <meta name="theme-color" content="#14281D">
 <link rel="canonical" href="https://www.ss96.co.nz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SS96">
 <meta property="og:url" content="https://www.ss96.co.nz/">
 <meta property="og:title" content="SS96. See you at the next meet.">
-<meta property="og:description" content="Car culture in the Waikato: meets, track days and builds, photographed as they happen.">
+<meta property="og:description" content="Car culture across Aotearoa: meets, track days and builds, photographed as they happen.">
 <meta property="og:image" content="https://www.ss96.co.nz/og-image.jpg">
 <meta property="og:image:secure_url" content="https://www.ss96.co.nz/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_NZ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SS96. See you at the next meet.">
-<meta name="twitter:description" content="Car culture in the Waikato, photographed as it happens.">
+<meta name="twitter:description" content="Car culture across Aotearoa, photographed as it happens.">
 <meta name="twitter:image" content="https://www.ss96.co.nz/og-image.jpg">
 <meta name="twitter:image:alt" content="SS96. See you at the next meet. A red coupe rolls through a cheering crowd.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -153,6 +153,7 @@ a.set:hover h3{color:var(--red)}
 .port p{margin:0;max-width:52ch}
 .port .links{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem}
 @media(max-width:860px){.sets{grid-template-columns:1fr}.sets .set:first-child{grid-row:auto}.sets .set:first-child .ph{aspect-ratio:4/5;flex:none;min-height:0}}
+@media(min-width:600px) and (max-width:860px){.sets .set:first-child .ph{aspect-ratio:1/1}.sets .set:first-child .ph img{object-position:50% 82%}}
 @media(prefers-reduced-motion:reduce){a.set .ph img,a.set .ph:after{transition:none}a.set:hover .ph img{transform:none}}
 
 /* about */
@@ -198,15 +199,17 @@ a.set:hover h3{color:var(--red)}
 .coupon{background:var(--paper);color:var(--ink);border:2px dashed var(--ink);position:relative;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:10px 10px 0 var(--ink);transform:rotate(.6deg)}
 .coupon .scis{position:absolute;top:-.85rem;left:clamp(1rem,3vw,2rem);background:var(--red);color:var(--paper);padding:.2rem .45rem;line-height:0}
 .coupon-top{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--red);margin:0 0 .5rem}
-.coupon-price{font-family:Anton,sans-serif;font-size:clamp(3.2rem,6.5vw,4.6rem);line-height:.82;margin:0 0 1.1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem}
-.coupon-price span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.coupon-price{font-family:Anton,sans-serif;font-size:clamp(3.2rem,6.5vw,4.6rem);line-height:.9;margin:0 0 1.1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.coupon-price span{font-size:.72rem;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .coupon-list{list-style:none;margin:0 0 1.3rem;padding:0;font-size:.96rem}
 .coupon-list li{padding:.55rem 0;border-top:1px solid var(--rule);display:flex;gap:.65rem;align-items:baseline}
 .coupon-list li:before{content:"";flex:none;width:10px;height:2px;background:var(--red);transform:translateY(-4px)}
-.coupon-list li:last-child{font-weight:600}
+.coupon-list li:first-child{font-weight:600}
 .coupon-cta{display:block;font-family:Anton,sans-serif;font-size:clamp(1.15rem,2.2vw,1.5rem);background:var(--ink);color:var(--paper);text-decoration:none;text-align:center;padding:.85rem 1rem;overflow-wrap:anywhere;line-height:1.1;transition:background .2s}
 .coupon-cta:hover{background:var(--red)}
-.coupon-fine{font-size:.88rem;font-style:italic;color:var(--ink-2);margin:.95rem 0 0}
+.coupon-alt{margin:.95rem 0 0;font-size:.95rem;text-align:center}
+.coupon-alt b{white-space:nowrap;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;margin-left:.25rem}
+.coupon-fine{font-size:.88rem;font-style:italic;color:var(--ink-2);margin:.95rem 0 0;padding-top:.85rem;border-top:1px dashed var(--rule)}
 .coupon-fine b{font-style:normal;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-right:.3rem}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.25rem;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.88rem;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s}
@@ -400,16 +403,17 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       <div class="coupon">
         <span class="scis" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <p class="coupon-top">Clip this</p>
-        <p class="coupon-price">$500<span>NZD. Fixed price, never hourly.</span></p>
+        <p class="coupon-price">$800<span>NZD. Page and photoshoot. Fixed price, never hourly.</span></p>
         <ul class="coupon-list">
+          <li>Half day shoot, 15 to 20 edited photos of your car</li>
           <li>One page, up to five sections</li>
-          <li>Your words written and laid out, not just pasted in</li>
+          <li>Your story written and laid out, not just pasted in</li>
           <li>Mobile ready, with contact, socials and tap to call</li>
-          <li>Hosting sorted and your domain pointed</li>
-          <li>Add a half day shoot for $300</li>
+          <li>Hosting sorted, domain in your name (about $30 a year)</li>
         </ul>
         <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20page%20for%20my%20build">hello@ss96.co.nz</a>
-        <p class="coupon-fine"><b>Launch offer.</b> My first two builds are $250, in exchange for a testimonial and a small credit in the footer. Two spots.</p>
+        <p class="coupon-alt">Already have great photos? <b>Page only, $500.</b></p>
+        <p class="coupon-fine"><b>Launch offer.</b> My first two builds are $400, photoshoot included. Two spots.</p>
       </div>
     </div>
   </div>
@@ -457,7 +461,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     <div class="ft">
       <div>
         <p class="big">SS<em>96</em></p>
-        <p class="tagl">Car culture in the Waikato, photographed as it happens. See you at the next meet.</p>
+        <p class="tagl">Car culture across Aotearoa, photographed as it happens. See you at the next meet.</p>
       </div>
       <div class="fcol"><h4>In this issue</h4><ul>
         <li><a href="#sets">Photos</a></li>
