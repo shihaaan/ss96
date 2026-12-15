@@ -188,10 +188,13 @@ a.set:hover h3{color:var(--red)}
 .ad-kicker{font-style:italic;max-width:42ch;margin:1.2rem 0 0;padding-top:.9rem;border-top:1px solid rgba(232,226,212,.45)}
 @media(max-width:860px){.ad-grid{grid-template-columns:1fr}}
 
-.ad-more{margin:1.6rem 0 0}
-.ad-more a{display:inline-flex;align-items:center;gap:.5rem;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;text-decoration:none;border-bottom:2px solid var(--paper);padding-bottom:.2rem}
-.ad-more a:hover{opacity:.8}
-.ad-more svg{width:13px;height:13px}
+.ad-more{margin:1.7rem 0 0}
+.ad-more a{display:inline-flex;align-items:center;gap:.6rem;min-height:50px;padding:0 1.35rem;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.ad-more a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.ad-more a:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.ad-more svg{width:14px;height:14px}
+@media(max-width:860px){.ad-more a{display:flex;justify-content:center;margin-right:6px}}
+@media(prefers-reduced-motion:reduce){.ad-more a{transition:none}}
 .coupon{background:var(--paper);color:var(--ink);border:2px dashed var(--ink);position:relative;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:10px 10px 0 var(--ink);transform:rotate(.6deg)}
 .coupon .scis{position:absolute;top:-.85rem;left:clamp(1rem,3vw,2rem);background:var(--red);color:var(--paper);padding:.2rem .45rem;line-height:0}
 .coupon-top{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--red);margin:0 0 .5rem}
