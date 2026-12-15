@@ -62,27 +62,44 @@ h3.an{font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:.95}
 
 /* masthead */
 .top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--ink)}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.65rem}
+.mast{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.65rem}
 .logo{font-family:Anton,sans-serif;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:.8;text-decoration:none;letter-spacing:-.01em}
 .logo em{font-style:normal;color:var(--red)}
-.mast ul{display:flex;gap:clamp(.9rem,2vw,1.9rem);list-style:none;margin:0;padding:0;font-size:.88rem;font-weight:600}
-.mast nav a{text-decoration:none;border-bottom:2px solid transparent;padding:.4rem 0 1px;white-space:nowrap}
+.mast nav{display:flex;align-items:center;gap:1rem}
+.mast ul{display:flex;gap:clamp(1.1rem,2.2vw,2.1rem);list-style:none;margin:0;padding:0}
+.mast nav a{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;text-decoration:none;border-bottom:2px solid transparent;padding:.45rem 0 .15rem;white-space:nowrap}
 .mast nav a:hover{border-bottom-color:var(--red)}
 .mast nav a.hot{color:var(--red)}
-.adtag{display:inline-block;margin-left:.4rem;vertical-align:.15em;font-family:Anton,sans-serif;font-size:.58rem;letter-spacing:.12em;line-height:1;background:var(--red);color:var(--paper);padding:.22rem .32rem .18rem;transform:rotate(-6deg);transition:transform .25s;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) 1.1s backwards}
+.adtag{display:inline-block;margin-left:.45rem;vertical-align:.1em;font-family:Anton,sans-serif;font-size:.56rem;letter-spacing:.12em;line-height:1;background:var(--red);color:var(--paper);padding:.22rem .32rem .18rem;transform:rotate(-6deg);transition:transform .25s;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) 1.1s backwards}
 .mast nav a.hot:hover .adtag{transform:rotate(0)}
 @keyframes stamp{from{transform:rotate(-20deg) scale(2.2);opacity:0}to{transform:rotate(-6deg) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.adtag{animation:none;transition:none}}
-.issue{display:flex;justify-content:space-between;gap:1rem;padding-block:.5rem;border-bottom:1px solid var(--rule);
-  font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;color:var(--ink-2)}
-@media(max-width:380px){.mast ul{gap:.75rem!important;font-size:.78rem!important}.adtag{font-size:.5rem}}
+.mob-only,.menu-btn{display:none}
+.menu-btn{align-items:center;gap:.55rem;min-height:44px;padding:0 .2rem 0 .7rem;background:none;border:0;border-left:1px solid var(--rule);color:var(--ink);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;cursor:pointer}
+.bars{position:relative;width:18px;height:12px;display:block}
+.bars:before,.bars:after,.bars i{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.bars:before{top:0}.bars i{top:5px}.bars:after{bottom:0}
+.menu-btn[aria-expanded="true"] .bars:before{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .bars i{opacity:0}
+.menu-btn[aria-expanded="true"] .bars:after{transform:translateY(-5px) rotate(-45deg)}
 @media(max-width:760px){
-  .mast{flex-direction:column;align-items:stretch;gap:.45rem;padding-block:.55rem .2rem}
-  .mast nav{overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
-  .mast nav::-webkit-scrollbar{display:none}
-  .mast ul{gap:1.15rem;font-size:.84rem}
+  .top{position:sticky}
+  .mast{padding-block:.6rem}
+  .mob-only{display:inline-block}
+  .menu-btn{display:inline-flex}
+  .mast nav{gap:.85rem}
+  .mast ul{display:none;position:absolute;left:calc(var(--gut)*-1);right:calc(var(--gut)*-1);top:calc(100% + 2px);flex-direction:column;gap:0;background:var(--paper);border-bottom:2px solid var(--ink);padding:.3rem var(--gut) .8rem;box-shadow:0 14px 24px -18px rgba(20,40,29,.5)}
+  .mast ul.open{display:flex}
+  .mast ul li.desk-only{display:none}
+  .mast ul a{display:flex;justify-content:space-between;align-items:center;font-size:1.35rem;letter-spacing:.06em;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+  .mast ul li:nth-last-child(1) a{border-bottom:0}
+  .mast ul a:after{content:"";width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:rotate(45deg)}
+  .mast ul a:hover{border-bottom-color:var(--rule);color:var(--red)}
   .issue span:nth-child(2){display:none}
 }
+@media(max-width:360px){.mast nav a.hot,.menu-btn{font-size:.72rem;letter-spacing:.09em}.menu-btn{padding-left:.55rem}}
+.issue{display:flex;justify-content:space-between;gap:1rem;padding-block:.5rem;border-bottom:1px solid var(--rule);
+  font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;color:var(--ink-2)}
 
 /* photo frames */
 .ph{position:relative;margin:0;background:var(--ink);overflow:hidden}
@@ -192,7 +209,7 @@ a.set:hover h3{color:var(--red)}
 .ad-more a:hover{opacity:.8}
 .ad-more svg{width:13px;height:13px}
 .coupon{background:var(--paper);color:var(--ink);border:2px dashed var(--ink);position:relative;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:10px 10px 0 var(--ink);transform:rotate(.6deg)}
-.coupon .scis{position:absolute;top:-1rem;left:clamp(1rem,3vw,2rem);background:var(--red);color:var(--paper);padding:0 .5rem;font-size:1.2rem;line-height:1.6}
+.coupon .scis{position:absolute;top:-.85rem;left:clamp(1rem,3vw,2rem);background:var(--red);color:var(--paper);padding:.2rem .45rem;line-height:0}
 .coupon-top{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--red);margin:0 0 .5rem}
 .coupon-price{font-family:Anton,sans-serif;font-size:clamp(3.2rem,6.5vw,4.6rem);line-height:.82;margin:0 0 1.1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem}
 .coupon-price span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
@@ -244,9 +261,16 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
 .fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font-size:.95rem}
 .fcol a{text-decoration:none;white-space:nowrap}
 .fcol a:hover{color:#E59B86;text-decoration:underline;text-underline-offset:4px}
+.fcol .more{margin-top:.5rem;padding-top:.9rem;border-top:1px solid rgba(232,226,212,.2)}
+.fcol .more a{display:inline-flex;align-items:center;gap:.9rem;color:#E59B86;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;line-height:1.1}
+.fcol .more small{display:block;font-family:Lora,Georgia,serif;text-transform:none;letter-spacing:0;font-size:.82rem;font-style:italic;color:rgba(232,226,212,.65);margin-top:.2rem}
+.fcol .more svg{flex:none;width:30px;height:30px;padding:8px;border:1.5px solid currentColor;border-radius:50%;transition:background .2s,color .2s}
+.fcol .more a:hover{text-decoration:none;color:var(--paper)}
+.fcol .more a:hover svg{background:#E59B86;color:var(--ink-3);border-color:#E59B86}
 .colo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;margin-top:clamp(2.5rem,5vw,3.75rem);padding-top:1.1rem;border-top:1px solid rgba(232,226,212,.2);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:rgba(232,226,212,.6)}
 .colo a{text-decoration:none}.colo a:hover{color:var(--paper)}
 @media(max-width:760px){.ft{grid-template-columns:auto auto;justify-content:start}.ft > div:first-child{grid-column:1/-1}}
+@media(max-width:400px){.ft{grid-template-columns:minmax(0,1fr)}}
 
 /* a11y + motion */
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -265,13 +289,17 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
 <header class="top">
   <div class="wrap mast">
     <a class="logo" href="#top" aria-label="SS96, back to top">SS<em>96</em></a>
-    <nav aria-label="Main"><ul>
-      <li><a href="#inside">Inside</a></li>
-      <li><a href="#sets">Photos</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a class="hot" href="#sites">Your page<span class="adtag" aria-hidden="true">AD</span></a></li>
-      <li><a href="#hello">Say hello</a></li>
-    </ul></nav>
+    <nav aria-label="Main">
+      <a class="hot mob-only" href="#sites">Your page<span class="adtag" aria-hidden="true">AD</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span class="bars" aria-hidden="true"><i></i></span></button>
+      <ul id="menu">
+        <li><a href="#inside">Inside</a></li>
+        <li><a href="#sets">Photos</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="desk-only"><a class="hot" href="#sites">Your page<span class="adtag" aria-hidden="true">AD</span></a></li>
+        <li><a href="#hello">Say hello</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
@@ -396,7 +424,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       </div>
 
       <div class="coupon">
-        <span class="scis" aria-hidden="true">&#9986;</span>
+        <span class="scis" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <p class="coupon-top">Clip this</p>
         <p class="coupon-price">$500<span>NZD. Fixed price, never hourly.</span></p>
         <ul class="coupon-list">
@@ -469,7 +497,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
         <li><a href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.facebook.com/ss96media" target="_blank" rel="noopener">Facebook</a></li>
         <li><a href="mailto:hello@ss96.co.nz">Email</a></li>
-        <li><a href="https://www.shihan.co.nz" target="_blank" rel="noopener">More about me &#8599;</a></li>
+        <li class="more"><a href="https://www.shihan.co.nz" target="_blank" rel="noopener"><span>More about me<small>shihan.co.nz</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></li>
       </ul></div>
     </div>
     <div class="colo">
@@ -485,6 +513,13 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
   var items=document.querySelectorAll('.rv');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(function(e){e.classList.add('in')});}
   else{items.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},140*i)});}
+  var mb=document.querySelector('.menu-btn'),mn=document.getElementById('menu');
+  function setMenu(o){mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false');mb.firstChild.nodeValue=o?'Close':'Menu'}
+  mb.addEventListener('click',function(e){e.stopPropagation();setMenu(!mn.classList.contains('open'))});
+  mn.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('click',function(e){if(mn.classList.contains('open')&&!e.target.closest('.mast'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){setMenu(false);mb.focus()}});
+  matchMedia('(min-width:761px)').addEventListener('change',function(e){if(e.matches)setMenu(false)});
   var cp=document.getElementById('copy'),msg=document.getElementById('msg'),a='hello@ss96.co.nz';
   cp.addEventListener('click',function(){
     if(navigator.clipboard){navigator.clipboard.writeText(a).then(function(){msg.textContent='Copied. Paste it into your email app.'},function(){msg.textContent='Copy didn\'t work here. The address is '+a+'.'})}
