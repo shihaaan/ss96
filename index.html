@@ -111,40 +111,24 @@ h3.an{font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:.95}
 .cover{padding-top:clamp(1.4rem,3vw,2.6rem)}
 .cover h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,11.6vw,10.2rem);line-height:.9;letter-spacing:-.005em;margin:0}
 .cover h1 span{color:var(--red)}
-.cover-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.75rem);margin-top:clamp(1.25rem,2.6vw,2.2rem)}
-.cover .ph{aspect-ratio:3/2;border:2px solid var(--ink)}
-.cover .ph img{object-position:50% 55%}
+.cover-ph{margin-top:clamp(1.25rem,2.6vw,2.2rem);aspect-ratio:21/10;border:2px solid var(--ink)}
+.cover-ph img{object-position:50% 58%}
 .tag{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:.55rem;background:var(--ink);color:var(--paper);
   font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;padding:.5rem .85rem}
 .tag i{width:7px;height:7px;background:var(--red);border-radius:50%;display:block}
-.cover-side{display:flex;flex-direction:column;justify-content:space-between;gap:1.35rem;border-top:2px solid var(--ink);padding-top:1rem}
-.cover-side .standfirst{margin:0}
-.lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.lines a{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .6rem;padding:.7rem 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.lines .n{grid-row:span 2;font-family:Anton,sans-serif;color:var(--red);font-size:1.5rem;line-height:1}
-.lines b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:1.05rem;line-height:1.1}
-.lines span:last-child{font-size:.9rem;color:var(--ink-2);font-style:italic;line-height:1.4}
-.lines a:hover b{color:var(--red)}
-.lines li:last-child a{background:var(--red);color:var(--paper);padding-inline:.7rem;margin-top:.5rem;border-bottom:0}
-.lines li:last-child .n{color:var(--paper)}
-.lines li:last-child span:last-child{color:var(--paper)}
-.lines li:last-child a:hover b{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){.cover-grid{grid-template-columns:1fr}.cover-side{border-top:0;padding-top:0}}
+.cover-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;padding-block:clamp(1.2rem,2.4vw,1.8rem)}
+.cover-foot .standfirst{margin:0;max-width:40ch}
+.shoot{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;border-block:2px solid var(--ink);padding-block:1rem;margin-top:clamp(.4rem,1vw,.8rem)}
+.shoot .lbl{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--red)}
+.shoot ul{display:flex;flex-wrap:wrap;gap:.4rem 0;list-style:none;margin:0;padding:0;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1rem,1.6vw,1.2rem)}
+.shoot li{display:flex;align-items:center}
+.shoot ul{gap:.45rem 1.3rem}
+.shoot li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:.55rem}
+.shoot .soul{margin:0 0 0 auto;font-style:italic;color:var(--ink-2);font-size:.95rem}
+@media(max-width:1100px){.shoot .soul{display:none}}
+@media(max-width:760px){.cover-ph{aspect-ratio:4/3}.cover-foot .btns{width:100%}.cover-foot .btn{flex:1;justify-content:center}.shoot{flex-direction:column;align-items:flex-start}}
 
-/* contents */
 section{padding-block:clamp(3.2rem,7vw,6rem)}
-.contents{margin-top:clamp(2.75rem,5vw,4.25rem);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding-block:clamp(1.5rem,3vw,2.3rem)}
-.contents .hd{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.contents .hd h2{font-size:clamp(1.6rem,3vw,2.3rem)}
-.contents .hd p{margin:0;font-style:italic;color:var(--ink-2)}
-.c-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.c-item{padding:.95rem 1.1rem .4rem 0}
-.c-item + .c-item{padding-left:1.1rem;border-left:1px solid var(--rule)}
-.c-item .n{font-family:Anton,sans-serif;font-size:.72rem;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:.35rem}
-.c-item b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.08rem;letter-spacing:.015em;display:block;margin-bottom:.3rem}
-.c-item p{margin:0;font-size:.9rem;color:var(--ink-2)}
-@media(max-width:980px){.c-list{grid-template-columns:repeat(2,minmax(0,1fr))}.c-item,.c-item + .c-item{padding:.9rem 1rem .9rem 0;border-left:0;border-top:1px solid var(--rule)}.c-item:nth-child(even){padding-left:1rem;border-left:1px solid var(--rule)}}
-@media(max-width:520px){.c-list{grid-template-columns:1fr}.c-item:nth-child(even){padding-left:0;border-left:0}}
 
 /* sets */
 .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap}
@@ -294,7 +278,6 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       <a class="hot mob-only" href="#sites">Your page<span class="adtag" aria-hidden="true">AD</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu<span class="bars" aria-hidden="true"><i></i></span></button>
       <ul id="menu">
-        <li><a href="#inside">Inside</a></li>
         <li><a href="#sets">Photos</a></li>
         <li><a href="#about">About</a></li>
         <li class="desk-only"><a class="hot" href="#sites">Your page<span class="adtag" aria-hidden="true">AD</span></a></li>
@@ -315,42 +298,29 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
   <div class="wrap">
     <h1 class="rv">See you at the next meet<span>.</span></h1>
 
-    <div class="cover-grid">
-      <figure class="ph rv">
-        <img src="photos/sung.jpg" srcset="photos/sung-s.jpg 800w, photos/sung.jpg 1920w" sizes="(max-width:860px) 92vw, 700px" width="1920" height="1280" fetchpriority="high" decoding="async" alt="A red widebody coupe rolls through a cheering crowd at the Sung Kang meet and greet, a fan reaching out to high five the driver">
-        <figcaption class="tag"><i></i>Cover. Meet &amp; Greet, Sung Kang</figcaption>
-      </figure>
+    <figure class="ph cover-ph rv">
+      <img src="photos/sung.jpg" srcset="photos/sung-s.jpg 800w, photos/sung.jpg 1920w" sizes="(max-width:1240px) 92vw, 1180px" width="1920" height="1280" fetchpriority="high" decoding="async" alt="A red widebody coupe rolls through a cheering crowd at the Sung Kang meet and greet, a fan reaching out to high five the driver">
+      <figcaption class="tag"><i></i>Cover. Meet &amp; Greet, Sung Kang</figcaption>
+    </figure>
 
-      <div class="cover-side rv">
-        <p class="standfirst">A personal perspective on automotive culture, captured through a creative lens.</p>
-        <ul class="lines" aria-label="In this issue">
-          <li><a href="#inside"><span class="n">02</span><b>Inside SS96 MEDIA</b><span>Five things I can't stop pointing a camera at.</span></a></li>
-          <li><a href="#sets"><span class="n">03</span><b>Mad Mike Summer Bash</b><span>Three favourite frames from Hampton Downs.</span></a></li>
-          <li><a href="#about"><span class="n">04</span><b>Two islands, one obsession</b><span>Who's behind the lens, and why it says 96.</span></a></li>
-          <li><a href="#sites"><span class="n">05</span><b>Your build, one page</b><span>An advertisement, placed by the editor.</span></a></li>
-        </ul>
+    <div class="cover-foot rv">
+      <p class="standfirst">A personal perspective on automotive culture, captured through a creative lens.</p>
+      <div class="btns">
+        <a class="btn" href="#sets">See the photos <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
       </div>
     </div>
 
-    <div class="contents" id="inside">
-      <div class="hd">
-        <h2 class="an">Inside SS96 MEDIA</h2>
-        <p>For people who believe cars have soul.</p>
-      </div>
-      <div class="c-list">
-        <div class="c-item"><span class="n">01</span><b>Car meets</b><p>Morning meets, cruises and club days. The cars, the crowd and the chats.</p></div>
-        <div class="c-item"><span class="n">02</span><b>Motorsport</b><p>Track days and race weekends, from the fence line and the pits when I can get in.</p></div>
-        <div class="c-item"><span class="n">03</span><b>Builds</b><p>Project cars and the people pouring their weekends into them.</p></div>
-        <div class="c-item"><span class="n">04</span><b>Unique vehicles</b><p>Rare, original or just plain unusual. Cars I don't want to forget.</p></div>
-        <div class="c-item"><span class="n">05</span><b>Moments</b><p>Rain on paint, a late drive home, a key handed over. The in-between bits.</p></div>
-      </div>
+    <div class="shoot" aria-label="What I shoot">
+      <span class="lbl">What I shoot</span>
+      <ul><li>Car meets</li><li>Motorsport</li><li>Builds</li><li>Unique vehicles</li><li>Moments</li></ul>
+      <p class="soul">For people who believe cars have soul.</p>
     </div>
   </div>
 </section>
 
 <section id="sets">
   <div class="wrap">
-    <p class="folio"><b>03</b>Photos</p>
+    <p class="folio"><b>01</b>Photos</p>
     <div class="sec-hd">
       <h2 class="an">From the portfolio.</h2>
       <p class="standfirst">A few favourite frames. Everything else lives on the portfolio, fresh after every shoot.</p>
@@ -397,7 +367,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     </div>
 
     <div class="about-copy">
-      <p class="folio"><b>04</b>About</p>
+      <p class="folio"><b>02</b>About</p>
       <h2 class="an">Two islands, one obsession.</h2>
       <p class="standfirst">Kia ora, āyubōwan. I'm Shihan. I grew up in Sri Lanka, I call Aotearoa home now, and cars have always been my biggest passion. SS96 is my personal creative space, and photography is how I share it.</p>
       <p>I'm still learning behind the camera, and that's half the fun. I drive a GT86 and love track days, car meets and late night drives, mostly for the joy of being there. I shoot the light, the details, the character, and the story of who built it and why.</p>
@@ -444,7 +414,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
 
 <section id="hello">
   <div class="wrap">
-    <p class="folio"><b>06</b>Say hello</p>
+    <p class="folio"><b>03</b>Say hello</p>
     <h2 class="an">Drop me a line.</h2>
     <div class="hello-grid">
       <div class="hello-copy">
@@ -484,10 +454,9 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     <div class="ft">
       <div>
         <p class="big">SS<em>96</em></p>
-        <p class="tagl">A personal perspective on automotive culture, captured through a creative lens.</p>
+        <p class="tagl">Car culture in the Waikato, photographed as it happens. See you at the next meet.</p>
       </div>
       <div class="fcol"><h4>In this issue</h4><ul>
-        <li><a href="#inside">Inside SS96 MEDIA</a></li>
         <li><a href="#sets">Photos</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#sites">Your page</a></li>
