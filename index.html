@@ -152,6 +152,7 @@ a.set:hover h3{color:var(--red)}
 .port{margin-top:clamp(2.2rem,4vw,3.2rem);padding-top:1.25rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;align-items:baseline}
 .port p{margin:0;max-width:52ch}
 .port .links{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem}
+@media(max-width:760px){.port .links{display:grid;grid-template-columns:max-content 1fr;gap:1rem 1.75rem;width:100%;padding-right:6px}.port .links .btn{grid-column:1/-1;justify-content:center}.port .links .link{justify-self:start}}
 @media(max-width:860px){.sets{grid-template-columns:1fr}.sets .set:first-child{grid-row:auto}.sets .set:first-child .ph{aspect-ratio:4/5;flex:none;min-height:0}}
 @media(min-width:600px) and (max-width:860px){.sets .set:first-child .ph{aspect-ratio:1/1}.sets .set:first-child .ph img{object-position:50% 82%}}
 @media(prefers-reduced-motion:reduce){a.set .ph img,a.set .ph:after{transition:none}a.set:hover .ph img{transform:none}}
