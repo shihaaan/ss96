@@ -180,6 +180,18 @@ a.set:hover h3{color:var(--red)}
 .book :focus-visible{outline-color:var(--paper)}
 @media(max-width:760px){.book{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--red);margin-right:6px}.book-buy{border-left:0;padding-left:0;border-top:1px solid rgba(232,226,212,.25);padding-top:1.4rem}}
 
+
+/* contact picker */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.55rem;animation:pickin .18s ease-out}
+@keyframes pickin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pick a,.pick button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.35rem .5rem;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;line-height:1.15;text-decoration:none;background:transparent;color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+.pick a:hover,.pick button:hover{background:var(--ink);color:var(--paper)}
+.pick .ok{grid-column:1/-1;margin:.2rem 0 0;font-size:.85rem;font-style:italic;text-align:center}
+.pick .ok:empty{display:none}
+.book .pick a,.book .pick button{color:var(--paper);border-color:rgba(232,226,212,.6)}
+.book .pick a:hover,.book .pick button:hover{background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.pick{animation:none}}
+
 /* about */
 .about{background:var(--ink);color:var(--paper)}
 .about .folio{color:#E59B86}
@@ -230,7 +242,7 @@ a.set:hover h3{color:var(--red)}
 .coupon-list li{padding:.55rem 0;border-top:1px solid var(--rule);display:flex;gap:.65rem;align-items:baseline}
 .coupon-list li:before{content:"";flex:none;width:10px;height:2px;background:var(--red);transform:translateY(-4px)}
 .coupon-list li:first-child{font-weight:600}
-.coupon-cta{display:block;font-family:Anton,sans-serif;font-size:clamp(1.15rem,2.2vw,1.5rem);background:var(--ink);color:var(--paper);text-decoration:none;text-align:center;padding:.85rem 1rem;overflow-wrap:anywhere;line-height:1.1;transition:background .2s}
+.coupon-cta{display:block;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(1.05rem,2vw,1.3rem);background:var(--ink);color:var(--paper);text-decoration:none;text-align:center;padding:.85rem 1rem;overflow-wrap:anywhere;line-height:1.1;transition:background .2s}
 .coupon-cta:hover{background:var(--red)}
 .coupon-fine{max-width:none;font-size:.88rem;font-style:italic;color:var(--ink-2);margin:1.1rem 0 0;padding:.95rem 0 0;border-top:1px dashed var(--rule)}
 .coupon-fine b{font-style:normal;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-right:.3rem}
@@ -391,7 +403,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       </div>
       <div class="book-buy">
         <p class="book-price">$299<span>Photoshoot only. <em>Issue 01 price, summer 26/27.</em></span></p>
-        <a class="btn book-btn" href="mailto:hello@ss96.co.nz?subject=Photoshoot">Book a shoot</a>
+        <a class="btn book-btn" href="mailto:hello@ss96.co.nz?subject=Photoshoot" data-pick aria-expanded="false">Book a shoot</a>
         <p class="book-alt">Want a website too? <a href="#sites">It's $599 together.</a></p>
       </div>
     </div>
@@ -448,7 +460,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
           <li>Mobile ready, with contact, socials and tap to call</li>
           <li>Your own address, like yourname.co.nz, with hosting sorted</li>
         </ul>
-        <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20page%20for%20my%20build">hello@ss96.co.nz</a>
+        <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20website%20for%20my%20car" data-pick aria-expanded="false">Book your car in</a>
         <p class="coupon-fine"><b>Launch offer.</b> First five builds at $499 each. Photoshoot included. Just five spots.</p>
       </div>
     </div>
@@ -479,6 +491,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
           <div class="btns">
             <a class="btn" href="mailto:hello@ss96.co.nz?subject=Hello%20from%20ss96.co.nz">Send an email</a>
             <button class="btn ghost" type="button" id="copy">Copy address</button>
+            <a class="btn ghost" href="https://ig.me/m/ss96media" target="_blank" rel="noopener">Message on Instagram</a>
           </div>
           <p class="msg" id="msg" role="status" aria-live="polite"></p>
           <div class="socials">
@@ -544,6 +557,27 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     t.focus({preventScroll:true});
   });
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  /* email buttons: offer email app, copy, or Instagram, since not everyone has Mail set up */
+  var IG='https://ig.me/m/ss96media',ADDR='hello@ss96.co.nz',open=null;
+  function closePick(){if(open){open.t.setAttribute('aria-expanded','false');open.p.remove();open=null}}
+  document.querySelectorAll('[data-pick]').forEach(function(t){
+    t.addEventListener('click',function(e){
+      e.preventDefault();
+      if(open&&open.t===t){closePick();return}
+      closePick();
+      var p=document.createElement('div');p.className='pick';p.setAttribute('role','group');p.setAttribute('aria-label','Ways to get in touch');
+      p.innerHTML='<a href="'+t.getAttribute('href')+'">Email app</a><button type="button">Copy address</button><a href="'+IG+'" target="_blank" rel="noopener">Instagram DM</a><p class="ok" role="status" aria-live="polite"></p>';
+      var ok=p.querySelector('.ok');
+      p.querySelector('button').addEventListener('click',function(){
+        if(navigator.clipboard){navigator.clipboard.writeText(ADDR).then(function(){ok.textContent='Copied. Paste it into any email app.'},function(){ok.textContent='The address is '+ADDR+'.'})}
+        else{ok.textContent='The address is '+ADDR+'.'}
+      });
+      t.insertAdjacentElement('afterend',p);t.setAttribute('aria-expanded','true');open={t:t,p:p};
+      p.querySelector('a').focus({preventScroll:true});
+    });
+  });
+  document.addEventListener('click',function(e){if(open&&!open.p.contains(e.target)&&e.target!==open.t&&!open.t.contains(e.target))closePick()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open){var t=open.t;closePick();t.focus()}});
   var cp=document.getElementById('copy'),msg=document.getElementById('msg'),a='hello@ss96.co.nz';
   cp.addEventListener('click',function(){
     if(navigator.clipboard){navigator.clipboard.writeText(a).then(function(){msg.textContent='Copied. Paste it into your email app.'},function(){msg.textContent='Copy didn\'t work here. The address is '+a+'.'})}
