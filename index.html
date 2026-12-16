@@ -157,8 +157,10 @@ a.set:hover h3{color:var(--red)}
 @media(prefers-reduced-motion:reduce){a.set .ph img,a.set .ph:after{transition:none}a.set:hover .ph img{transform:none}}
 
 
-.iss-p{font-family:Lora,Georgia,serif;font-size:.85rem;line-height:1.3;font-style:italic;letter-spacing:0;text-transform:none;color:var(--ink-2);margin-top:-.15rem}
-.book .iss-p{color:rgba(232,226,212,.7)}
+
+.coupon-price em,.book-price em{font-family:Lora,Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.22em;margin-left:.2em;white-space:nowrap}
+.coupon-price em{color:var(--red)}
+.book-price em{color:#E59B86}
 
 /* book a shoot */
 .book{margin-top:clamp(2.6rem,5vw,3.8rem);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:var(--ink);color:var(--paper);padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:10px 10px 0 var(--red)}
@@ -388,7 +390,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
         <ul class="book-list"><li>1 to 2 hours</li><li>10 to 15 edited photos</li><li>Yours to post anywhere</li></ul>
       </div>
       <div class="book-buy">
-        <p class="book-price">$299<span>NZD. Fixed price.</span><em class="iss-p">Issue 01 pricing, summer 26/27.</em></p>
+        <p class="book-price">$299<span>Photoshoot only. <em>Issue 01 price, summer 26/27.</em></span></p>
         <a class="btn book-btn" href="mailto:hello@ss96.co.nz?subject=Photoshoot">Book a shoot</a>
         <p class="book-alt">Want a website too? <a href="#sites">It's $599 together.</a></p>
       </div>
@@ -438,7 +440,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       <div class="coupon">
         <span class="scis" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <p class="coupon-top">Clip this</p>
-        <p class="coupon-price">$599<span>NZD. Website and photoshoot. Fixed price.</span><em class="iss-p">Issue 01 pricing, summer 26/27.</em></p>
+        <p class="coupon-price">$599<span>Website and photoshoot. <em>Issue 01 price, summer 26/27.</em></span></p>
         <ul class="coupon-list">
           <li>Half day shoot, 15 to 20 edited photos of your car</li>
           <li>Your own one-page website, up to five sections</li>
