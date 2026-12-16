@@ -491,7 +491,6 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
           <div class="btns">
             <a class="btn" href="mailto:hello@ss96.co.nz?subject=Hello%20from%20ss96.co.nz">Send an email</a>
             <button class="btn ghost" type="button" id="copy">Copy address</button>
-            <a class="btn ghost" href="https://ig.me/m/ss96media" target="_blank" rel="noopener">Message on Instagram</a>
           </div>
           <p class="msg" id="msg" role="status" aria-live="polite"></p>
           <div class="socials">
@@ -558,7 +557,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
   });
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   /* email buttons: offer email app, copy, or Instagram, since not everyone has Mail set up */
-  var IG='https://ig.me/m/ss96media',ADDR='hello@ss96.co.nz',open=null;
+  var IG='https://www.instagram.com/ss96media/',ADDR='hello@ss96.co.nz',open=null;
   function closePick(){if(open){open.t.setAttribute('aria-expanded','false');open.p.remove();open=null}}
   document.querySelectorAll('[data-pick]').forEach(function(t){
     t.addEventListener('click',function(e){
@@ -566,7 +565,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       if(open&&open.t===t){closePick();return}
       closePick();
       var p=document.createElement('div');p.className='pick';p.setAttribute('role','group');p.setAttribute('aria-label','Ways to get in touch');
-      p.innerHTML='<a href="'+t.getAttribute('href')+'">Email app</a><button type="button">Copy address</button><a href="'+IG+'" target="_blank" rel="noopener">Instagram DM</a><p class="ok" role="status" aria-live="polite"></p>';
+      p.innerHTML='<a href="'+t.getAttribute('href')+'">Email app</a><button type="button">Copy address</button><a href="'+IG+'" target="_blank" rel="noopener">Instagram</a><p class="ok" role="status" aria-live="polite"></p>';
       var ok=p.querySelector('.ok');
       p.querySelector('button').addEventListener('click',function(){
         if(navigator.clipboard){navigator.clipboard.writeText(ADDR).then(function(){ok.textContent='Copied. Paste it into any email app.'},function(){ok.textContent='The address is '+ADDR+'.'})}
