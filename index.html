@@ -187,16 +187,16 @@ a.set:hover h3{color:var(--red)}
 .ad .standfirst{margin:clamp(1.1rem,2vw,1.6rem) 0 1rem;max-width:40ch}
 .ad-sub{max-width:46ch;margin:0}
 .ad-kicker{font-style:italic;max-width:42ch;margin:1.2rem 0 0;padding-top:.9rem;border-top:1px solid rgba(232,226,212,.45)}
-@media(max-width:860px){.ad-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.ad-grid{grid-template-columns:1fr}.ad-grid > div:first-child{padding-right:6px}.ad .standfirst,.ad-sub,.ad-kicker,.ad-more{max-width:none}}
 
 .ad-more{margin:1.7rem 0 0}
 .ad-more a{display:inline-flex;align-items:center;gap:.6rem;min-height:50px;padding:0 1.35rem;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .ad-more a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .ad-more a:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .ad-more svg{width:14px;height:14px}
-@media(max-width:860px){.ad-more a{display:flex;justify-content:center;margin-right:6px}}
+@media(max-width:860px){.ad-more a{display:flex;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.ad-more a{transition:none}}
-.coupon{background:var(--paper);color:var(--ink);border:2px dashed var(--ink);position:relative;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:10px 10px 0 var(--ink);transform:rotate(.6deg)}
+.coupon{--cpad:clamp(1.4rem,3vw,2.2rem);background:var(--paper);color:var(--ink);border:2px dashed var(--ink);position:relative;padding:var(--cpad);box-shadow:10px 10px 0 var(--ink);transform:rotate(.6deg)}
 .coupon .scis{position:absolute;top:-.85rem;left:clamp(1rem,3vw,2rem);background:var(--red);color:var(--paper);padding:.2rem .45rem;line-height:0}
 .coupon-top{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--red);margin:0 0 .5rem}
 .coupon-price{font-family:Anton,sans-serif;font-size:clamp(3.2rem,6.5vw,4.6rem);line-height:.9;margin:0 0 1.1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
@@ -207,9 +207,7 @@ a.set:hover h3{color:var(--red)}
 .coupon-list li:first-child{font-weight:600}
 .coupon-cta{display:block;font-family:Anton,sans-serif;font-size:clamp(1.15rem,2.2vw,1.5rem);background:var(--ink);color:var(--paper);text-decoration:none;text-align:center;padding:.85rem 1rem;overflow-wrap:anywhere;line-height:1.1;transition:background .2s}
 .coupon-cta:hover{background:var(--red)}
-.coupon-alt{margin:.95rem 0 0;font-size:.95rem;text-align:center}
-.coupon-alt b{white-space:nowrap;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;margin-left:.25rem}
-.coupon-fine{font-size:.88rem;font-style:italic;color:var(--ink-2);margin:.95rem 0 0;padding-top:.85rem;border-top:1px dashed var(--rule)}
+.coupon-fine{max-width:none;font-size:.88rem;font-style:italic;color:var(--ink-2);margin:1.1rem 0 0;padding:.95rem 0 0;border-top:1px dashed var(--rule)}
 .coupon-fine b{font-style:normal;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-right:.3rem}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.25rem;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:.88rem;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s}
@@ -394,8 +392,8 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     <div class="ad-grid">
       <div>
         <h2 class="an" id="ad-h">Your car deserves better than a link in bio.</h2>
-        <p class="standfirst">Someone asks about the build and you send six screenshots and a voice note. One page fixes that.</p>
-        <p class="ad-sub">Your car, your story and your socials on one fast page with your name in the address. Nothing to maintain, yours to keep, and live within two weeks of your content landing.</p>
+        <p class="standfirst">The whole story, stuck in a camera roll. Let me shoot it like it matters and give it somewhere to live.</p>
+        <p class="ad-sub">Your car, your story and your socials on one page with your name in the address. Nothing to maintain, yours to keep, and a link you'll want to send people.</p>
         <p class="ad-kicker">It just sits there looking good, which is more than most project cars manage.</p>
         <p class="ad-more"><a href="https://shih4n.ss96.co.nz/" target="_blank" rel="noopener">See a sample page <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></p>
       </div>
@@ -403,7 +401,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       <div class="coupon">
         <span class="scis" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <p class="coupon-top">Clip this</p>
-        <p class="coupon-price">$800<span>NZD. Page and photoshoot. Fixed price, never hourly.</span></p>
+        <p class="coupon-price">$599<span>NZD. Page and photoshoot. Fixed price, never hourly.</span></p>
         <ul class="coupon-list">
           <li>Half day shoot, 15 to 20 edited photos of your car</li>
           <li>One page, up to five sections</li>
@@ -412,8 +410,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
           <li>Hosting sorted, domain in your name</li>
         </ul>
         <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20page%20for%20my%20build">hello@ss96.co.nz</a>
-        <p class="coupon-alt">Already have great photos? <b>Page only, $500.</b></p>
-        <p class="coupon-fine"><b>Launch offer.</b> My first two builds are $400, photoshoot included. Two spots.</p>
+        <p class="coupon-fine"><b>Launch offer.</b> My first two builds are $399, photoshoot included. Two spots.</p>
       </div>
     </div>
   </div>
