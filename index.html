@@ -111,6 +111,9 @@ h3.an{font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:.95}
 .cover{padding-top:clamp(1.4rem,3vw,2.6rem)}
 .cover h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.3rem,11.6vw,10.2rem);line-height:.9;letter-spacing:-.005em;margin:0}
 .cover h1 span{color:var(--red)}
+.readtime{margin:0 0 clamp(.7rem,1.4vw,1.1rem);font-style:italic;font-size:.95rem;color:var(--ink-2);max-width:none}
+.readtime b{font-style:normal;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--red);margin-right:.35rem}
+@media(max-width:560px){.readtime b{display:block;margin-bottom:.1rem}}
 .cover-ph{margin-top:clamp(1.25rem,2.6vw,2.2rem);aspect-ratio:21/10;border:2px solid var(--ink)}
 .cover-ph img{object-position:50% 58%}
 .tag{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:.55rem;background:var(--ink);color:var(--paper);
@@ -351,6 +354,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
 
 <section class="cover" id="top" style="padding-bottom:0">
   <div class="wrap">
+    <p class="readtime rv"><b>A 4 minute read.</b> Quicker than finding a park at a meet.</p>
     <h1 class="rv">See you at the next meet<span>.</span></h1>
 
     <figure class="ph cover-ph rv">
