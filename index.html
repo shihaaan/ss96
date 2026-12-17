@@ -277,6 +277,19 @@ a.set:hover h3{color:var(--red)}
 @media(max-width:860px){.hello-grid{grid-template-columns:1fr}}
 
 
+/* classifieds */
+.classi{border-top:2px solid var(--ink);padding-block:clamp(2.4rem,5vw,3.6rem)}
+.cl-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-bottom:.55rem;margin-bottom:1.1rem;border-bottom:1px solid var(--rule)}
+.cl-head h2{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3em;font-size:.8rem;color:var(--red)}
+.cl-head span{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.7rem;color:var(--ink-2)}
+.cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cl-grid p{margin:0;max-width:none;background:var(--paper);padding:.95rem 1.1rem 1.05rem;font-size:.93rem;line-height:1.5;color:var(--ink-2)}
+.cl-grid b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;color:var(--ink);margin-right:.25rem}
+.cl-grid p:last-child{font-style:italic}
+.cl-grid p:last-child b{font-style:normal;color:var(--red)}
+@media(max-width:860px){.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cl-grid{grid-template-columns:1fr}}
+
 /* footer */
 footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw,4rem) 1.75rem}
 .ft{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto;gap:clamp(2rem,6vw,5rem);align-items:start}
@@ -428,6 +441,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       <h2 class="an">Two islands, one obsession.</h2>
       <p class="standfirst">Kia ora, āyubōwan. I'm Shihan. I grew up in Sri Lanka, I call Aotearoa home now, and cars have always been my biggest passion. SS96 is my personal creative space, and photography is how I share it.</p>
       <p>I'm still learning behind the camera, and that's half the fun. I drive a GT86 and love track days, car meets and late night drives, mostly for the joy of being there. I shoot the light, the details, the character, and the story of who built it and why.</p>
+      <p>SS96 exists because I love this community: the people who turn up early, stay late, and always have time to talk about their car. I do this for them.</p>
       <p>The name? My initials, Shihan Sabir, and the year I was born. Racing numbers for people who never got a race number.</p>
       <dl class="fact">
         <div><dt>Name</dt><dd>Shihan</dd></div>
@@ -521,6 +535,19 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     </div>
   </div>
 </section>
+<section class="classi" aria-labelledby="cl-h">
+  <div class="wrap">
+    <div class="cl-head"><h2 id="cl-h">Classifieds</h2><span>The back page</span></div>
+    <div class="cl-grid">
+        <p><b>Wanted.</b> One dry Saturday for a track day. Will trade sunscreen.</p>
+        <p><b>Lost.</b> My hearing, somewhere near the pits at Summer Bash. If found, keep it.</p>
+        <p><b>For sale.</b> One GT86, completely stock. Just kidding. Never.</p>
+        <p><b>Free.</b> Advice on wheel offsets. Nobody asked.</p>
+        <p><b>Missing.</b> One lens cap. Last seen at every meet I've ever been to.</p>
+        <p><b>Fine print.</b> These classifieds are made up. The ad further up is very real.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -546,7 +573,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     </div>
     <div class="colo">
       <span>&copy; 2026 SS96. Shihan Sabir.</span>
-      <span>Printed nowhere. Made in Aotearoa.</span>
+      <span>Made in Aotearoa, for the love of car culture.</span>
       <a href="#top">Back to the cover</a>
     </div>
   </div>
