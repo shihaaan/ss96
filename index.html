@@ -149,11 +149,14 @@ a.set:hover h3{color:var(--red)}
 .set .yr{font-family:Anton,sans-serif;font-size:.72rem;letter-spacing:.12em;color:var(--ink-2);white-space:nowrap}
 .set .cap{margin-top:.35rem}
 .set .ph .tag{bottom:auto;top:0}
-.port{margin-top:clamp(2.2rem,4vw,3.2rem);padding-top:1.25rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;align-items:baseline}
-.port p{margin:0;max-width:52ch}
-.port .links{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem}
-@media(max-width:760px){.port .links{display:grid;grid-template-columns:max-content 1fr;gap:1rem 1.75rem;width:100%;padding-right:6px}.port .links .btn{grid-column:1/-1;justify-content:center}.port .links .link{justify-self:start}}
-@media(max-width:860px){.sets{grid-template-columns:1fr}.sets .set:first-child{grid-row:auto}.sets .set:first-child .ph{aspect-ratio:4/5;flex:none;min-height:0}}
+.port{margin-top:clamp(2rem,4vw,2.8rem);padding-top:1.25rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem}
+.follow{margin:0;font-style:italic;font-size:.95rem;color:var(--ink-2)}
+.follow .link{font-style:normal}
+.port .btn svg{transition:transform .2s}
+.port .btn:hover svg{transform:translateX(3px)}
+@media(max-width:760px){.port{align-items:stretch;flex-direction:column}.port .btn{justify-content:center}}
+.sets-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,2.2rem);margin-top:clamp(1.8rem,3.4vw,2.6rem)}
+@media(max-width:860px){.sets-more{grid-template-columns:1fr}.sets{grid-template-columns:1fr}.sets .set:first-child{grid-row:auto}.sets .set:first-child .ph{aspect-ratio:4/5;flex:none;min-height:0}}
 @media(min-width:600px) and (max-width:860px){.sets .set:first-child .ph{aspect-ratio:1/1}.sets .set:first-child .ph img{object-position:50% 82%}}
 @media(prefers-reduced-motion:reduce){a.set .ph img,a.set .ph:after{transition:none}a.set:hover .ph img{transform:none}}
 
@@ -164,7 +167,8 @@ a.set:hover h3{color:var(--red)}
 .book-price em{color:#E59B86}
 
 /* book a shoot */
-.book{margin-top:clamp(2.6rem,5vw,3.8rem);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:var(--ink);color:var(--paper);padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:10px 10px 0 var(--red)}
+.shoot-sec{padding-bottom:0}
+.book{margin:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:var(--ink);color:var(--paper);padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:10px 10px 0 var(--red)}
 .book-lbl{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:#E59B86;margin:0 0 .5rem}
 .book h3.an{font-size:clamp(2rem,4.4vw,3.2rem)}
 .book-copy > p:not(.book-lbl){margin:.9rem 0 0;color:rgba(232,226,212,.88);max-width:46ch}
@@ -176,8 +180,6 @@ a.set:hover h3{color:var(--red)}
 .book-price span{font-size:.72rem;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:rgba(232,226,212,.7)}
 .book .book-btn{width:100%;justify-content:center;background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .book .book-btn:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
-.book-alt{margin:.9rem 0 0;font-size:.9rem;font-style:italic;color:rgba(232,226,212,.8)}
-.book-alt a{color:var(--paper);text-underline-offset:3px;text-decoration-color:#E59B86;font-style:normal;font-weight:600}
 .book :focus-visible{outline-color:var(--paper)}
 @media(max-width:760px){.book{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--red);margin-right:6px}.book-buy{border-left:0;padding-left:0;border-top:1px solid rgba(232,226,212,.25);padding-top:1.4rem}}
 
@@ -384,28 +386,29 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       </a>
     </div>
 
-    <div class="port">
-      <p>Meets, track days, builds and whatever stops me in my tracks. The full sets are all on the portfolio.</p>
-      <div class="links">
-        <a class="btn" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">See the full portfolio <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
-        <a class="link" href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener">Instagram</a>
-        <a class="link" href="https://www.facebook.com/ss96media" target="_blank" rel="noopener">Facebook</a>
-      </div>
+    <div class="sets-more">
+      <a class="set" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">
+        <figure class="ph"><img src="photos/meet-bonnets.jpg" srcset="photos/meet-bonnets-s.jpg 800w, photos/meet-bonnets.jpg 1600w" sizes="(max-width:860px) 92vw, 380px" width="1600" height="1067" loading="lazy" decoding="async" alt="A row of modified Japanese cars at a meet with their bonnets up, led by a black hatch on gold wheels and a purple Civic, under a grey sky"></figure>
+        <div class="meta"><span class="n">04</span><h3 class="an">Bonnets up</h3></div>
+        <p class="cap">A whole row of builds, bonnets up and plates out. Every one of them has a story behind it.</p>
+      </a>
+      <a class="set" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">
+        <figure class="ph"><img src="photos/meet-cosmo.jpg" srcset="photos/meet-cosmo-s.jpg 800w, photos/meet-cosmo.jpg 1600w" sizes="(max-width:860px) 92vw, 380px" width="1600" height="1067" loading="lazy" decoding="async" alt="A slammed cream Mazda Cosmo on gold mesh wheels, shot from knee height as people walk past it at a meet"></figure>
+        <div class="meta"><span class="n">05</span><h3 class="an">The walk-by</h3></div>
+        <p class="cap">Shot from knee height as the crowd shuffled past. The Cosmo didn't have to move to steal the show.</p>
+      </a>
+      <a class="set" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">
+        <figure class="ph"><img src="photos/meet-s14.jpg" srcset="photos/meet-s14-s.jpg 800w, photos/meet-s14.jpg 1600w" sizes="(max-width:860px) 92vw, 380px" width="1600" height="1067" loading="lazy" decoding="async" alt="A driver in a yellow race suit looking over a purple widebody Nissan S14 with a red S14 parked beside it in the pits"></figure>
+        <div class="meta"><span class="n">06</span><h3 class="an">One last look</h3></div>
+        <p class="cap">Suited up, one last look over the car before heading out.</p>
+      </a>
     </div>
 
-    <div class="book" id="shoot">
-      <div class="book-copy">
-        <p class="book-lbl">Just the photos</p>
-        <h3 class="an">Book a shoot.</h3>
-        <p>Your car at a spot that suits it, shot and edited in the SS96 style, and sent to you within a week.</p>
-        <ul class="book-list"><li>1 to 2 hours</li><li>10 to 15 edited photos</li><li>Yours to post anywhere</li></ul>
-      </div>
-      <div class="book-buy">
-        <p class="book-price">$299<span>Photoshoot only. <em>Issue 01 price, summer 26/27.</em></span></p>
-        <a class="btn book-btn" href="mailto:hello@ss96.co.nz?subject=Photoshoot" data-pick aria-expanded="false">Book a shoot</a>
-        <p class="book-alt">Want a website too? <a href="#sites">It's $599 together.</a></p>
-      </div>
+    <div class="port">
+      <a class="btn" href="https://ss96media.myportfolio.com/" target="_blank" rel="noopener">See the full portfolio <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+      <p class="follow">Follow along on <a class="link" href="https://www.instagram.com/ss96media/" target="_blank" rel="noopener">Instagram</a> and <a class="link" href="https://www.facebook.com/ss96media" target="_blank" rel="noopener">Facebook</a></p>
     </div>
+
   </div>
 </section>
 
@@ -461,6 +464,23 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
         </ul>
         <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20website%20for%20my%20car" data-pick aria-expanded="false">Book your car in</a>
         <p class="coupon-fine"><b>Launch offer.</b> First five builds at $499 each. Photoshoot included. Just five spots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shoot-sec" aria-label="Book a photoshoot">
+  <div class="wrap">
+    <div class="book" id="shoot">
+      <div class="book-copy">
+        <p class="book-lbl">Or, just the photos</p>
+        <h3 class="an">Book a shoot.</h3>
+        <p>Your car at a spot that suits it, shot and edited in the SS96 style, and sent to you within a week.</p>
+        <ul class="book-list"><li>1 to 2 hours</li><li>10 to 15 edited photos</li><li>Yours to post anywhere</li></ul>
+      </div>
+      <div class="book-buy">
+        <p class="book-price">$299<span>Photoshoot only. <em>Issue 01 price, summer 26/27.</em></span></p>
+        <a class="btn book-btn" href="mailto:hello@ss96.co.nz?subject=Photoshoot" data-pick aria-expanded="false">Book a shoot</a>
       </div>
     </div>
   </div>
