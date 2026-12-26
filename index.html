@@ -169,7 +169,6 @@ a.set:hover h3{color:var(--red)}
 .book-price em{color:#E59B86}
 
 /* book a shoot */
-.shoot-sec{padding-bottom:0}
 .book{margin:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:var(--ink);color:var(--paper);padding:clamp(1.5rem,3.5vw,2.6rem);box-shadow:10px 10px 0 var(--red)}
 .book-lbl{font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:#E59B86;margin:0 0 .5rem}
 .book h3.an{font-size:clamp(2rem,4.4vw,3.2rem)}
@@ -221,9 +220,31 @@ a.set:hover h3{color:var(--red)}
 .ad{background:var(--red);color:var(--paper);border-block:2px solid var(--ink)}
 .ad-label{display:flex;justify-content:space-between;gap:1rem;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.3em;font-size:.7rem;max-width:none;margin:0 0 clamp(1.6rem,3vw,2.4rem);padding-bottom:.55rem;border-bottom:1px solid rgba(232,226,212,.55)}
 .ad-label span:last-child{opacity:.8;letter-spacing:.2em;text-align:right}
-.ad-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-.ad h2.an{font-size:clamp(2.5rem,6vw,4.6rem);max-width:13ch}
-.ad .standfirst{margin:clamp(1.1rem,2vw,1.6rem) 0 1rem;max-width:40ch}
+.ad-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.ad-grid .standfirst{margin-top:0}
+.ad-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.25rem;margin-top:1.7rem}
+.ad-actions .ad-more{margin:0}
+.unfold{display:none;align-items:center;gap:.7rem;min-height:50px;padding:0 1.2rem;background:transparent;color:var(--paper);border:2px dashed var(--paper);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;cursor:pointer;transition:background .2s,color .2s}
+.js .unfold{display:inline-flex}
+.unfold:hover{background:var(--paper);color:var(--red)}
+.unfold svg{width:16px;height:16px;flex:none}
+.unfold .chev{width:13px;height:13px;transition:transform .3s}
+.unfold[aria-expanded="true"] .chev{transform:rotate(180deg)}
+/* the fold-out insert */
+.insert{display:grid;grid-template-rows:1fr;background:var(--paper);border-bottom:2px solid var(--ink)}
+.insert-in{overflow:hidden;min-height:0}
+.js .insert{grid-template-rows:0fr;border-bottom-width:0;transition:grid-template-rows .55s cubic-bezier(.3,.7,.2,1)}
+.js .insert.open{grid-template-rows:1fr;border-bottom-width:2px}
+.insert-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:start;padding-block:clamp(2.6rem,5vw,4rem) clamp(3rem,5.5vw,4.5rem);padding-right:10px}
+.js .insert:not(.open) .insert-in{visibility:hidden;transition:visibility 0s .55s}
+.insert .book{grid-template-columns:1fr;gap:1.4rem}
+@media(min-width:861px){.insert-grid{align-items:stretch}.insert .book{align-content:space-between}}
+.insert .book-buy{border-left:0;padding-left:0;border-top:1px solid rgba(232,226,212,.25);padding-top:1.4rem}
+@media(prefers-reduced-motion:reduce){.js .insert,.unfold .chev{transition:none}}
+@media(max-width:860px){.insert-grid{grid-template-columns:1fr;padding-right:0}}
+@media(max-width:560px){.ad-actions{flex-direction:column;align-items:stretch}.unfold{justify-content:center}.ad-actions .ad-more a{display:flex;justify-content:center}}
+.ad h2.an{font-size:clamp(2.5rem,6vw,4.6rem);max-width:12ch}
+.ad .standfirst{margin:0 0 1rem;max-width:40ch}
 .ad-sub{max-width:46ch;margin:0}
 .ad-sub .addr{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.04em;background:var(--paper);color:var(--red);padding:.05rem .35rem;white-space:nowrap}
 .ad-kicker{font-style:italic;max-width:42ch;margin:1.2rem 0 0;padding-top:.9rem;border-top:1px solid rgba(232,226,212,.45)}
@@ -461,12 +482,23 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     <div class="ad-grid">
       <div>
         <h2 class="an" id="ad-h">Your car deserves better than a link in bio.</h2>
+      </div>
+      <div>
         <p class="standfirst">The whole story, stuck in a camera roll? Let me shoot it like it matters and give it somewhere to live.</p>
         <p class="ad-sub">I build your car its own website, at your own address like <b class="addr">yourname.co.nz</b>. Your car, your story and your socials in one place. Nothing to maintain, and it's yours to keep.</p>
         <p class="ad-kicker">It just sits there looking good, which is more than most project cars manage.</p>
-        <p class="ad-more"><a href="https://garage.ss96.co.nz/" target="_blank" rel="noopener">Visit the garage <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></p>
+        <div class="ad-actions">
+          <button class="unfold" type="button" aria-expanded="false" aria-controls="offer"><svg class="sc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="uf-t">Unfold the offer</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
+          <p class="ad-more"><a href="https://garage.ss96.co.nz/" target="_blank" rel="noopener">Visit the garage <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6 6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></p>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
 
+<div class="insert" id="offer" role="region" aria-label="The offer">
+  <div class="insert-in">
+    <div class="wrap insert-grid">
       <div class="coupon">
         <span class="scis" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <p class="coupon-top">Clip this</p>
@@ -481,12 +513,6 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
         <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20website%20for%20my%20car" data-pick aria-expanded="false">Book your car in</a>
         <p class="coupon-fine"><b>Launch offer.</b> First five builds at $499 each. Photoshoot included. Just five spots.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="shoot-sec" aria-label="Book a photoshoot">
-  <div class="wrap">
     <div class="book" id="shoot">
       <div class="book-copy">
         <p class="book-lbl">Or, just the photos</p>
@@ -499,8 +525,9 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
         <a class="btn book-btn" href="mailto:hello@ss96.co.nz?subject=Booking%20a%20photoshoot" data-pick aria-expanded="false">Book a shoot</a>
       </div>
     </div>
+    </div>
   </div>
-</section>
+</div>
 
 <section id="hello">
   <div class="wrap">
@@ -604,6 +631,16 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
     t.focus({preventScroll:true});
   });
   if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  /* fold-out insert: the offer stays folded until someone asks for it */
+  var uf=document.querySelector('.unfold'),ins=document.getElementById('offer'),uft=uf&&uf.querySelector('.uf-t');
+  function setFold(o,scroll){
+    ins.classList.toggle('open',o);uf.setAttribute('aria-expanded',o?'true':'false');uft.textContent=o?'Fold it back up':'Unfold the offer';
+    if(o&&scroll)setTimeout(function(){ins.scrollIntoView({behavior:sm,block:'nearest'})},380);
+  }
+  if(uf&&ins){
+    uf.addEventListener('click',function(){setFold(!ins.classList.contains('open'),true)});
+    document.addEventListener('click',function(e){var l=e.target.closest('a[href="#sites"]');if(l)setFold(true,false)});
+  }
   /* email buttons: offer email app, copy, or Instagram, since not everyone has Mail set up */
   var IG='https://www.instagram.com/ss96media/',ADDR='hello@ss96.co.nz',open=null;
   function closePick(){if(open){open.t.setAttribute('aria-expanded','false');open.p.remove();open=null}}
