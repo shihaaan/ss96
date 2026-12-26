@@ -224,9 +224,11 @@ a.set:hover h3{color:var(--red)}
 .ad-grid .standfirst{margin-top:0}
 .ad-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.25rem;margin-top:1.7rem}
 .ad-actions .ad-more{margin:0}
-.unfold{display:none;align-items:center;gap:.7rem;min-height:50px;padding:0 1.2rem;background:transparent;color:var(--paper);border:2px dashed var(--paper);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;cursor:pointer;transition:background .2s,color .2s}
+.unfold{display:none;position:relative;align-items:center;gap:.7rem;min-height:50px;padding:0 1.4rem;background:var(--paper);color:var(--red);border:0;border-radius:0;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.unfold:before{content:"";position:absolute;inset:4px;border:1.5px dashed var(--red);pointer-events:none;transition:border-color .2s}
 .js .unfold{display:inline-flex}
-.unfold:hover{background:var(--paper);color:var(--red)}
+.unfold:hover{background:var(--ink);color:var(--paper)}
+.unfold:hover:before{border-color:rgba(232,226,212,.7)}
 .unfold svg{width:16px;height:16px;flex:none}
 .unfold .chev{width:13px;height:13px;transition:transform .3s}
 .unfold[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -240,9 +242,9 @@ a.set:hover h3{color:var(--red)}
 .insert .book{grid-template-columns:1fr;gap:1.4rem}
 @media(min-width:861px){.insert-grid{align-items:stretch}.insert .book{align-content:space-between}}
 .insert .book-buy{border-left:0;padding-left:0;border-top:1px solid rgba(232,226,212,.25);padding-top:1.4rem}
-@media(prefers-reduced-motion:reduce){.js .insert,.unfold .chev{transition:none}}
+@media(prefers-reduced-motion:reduce){.js .insert,.unfold,.unfold .chev{transition:none}}
 @media(max-width:860px){.insert-grid{grid-template-columns:1fr;padding-right:0}}
-@media(max-width:560px){.ad-actions{flex-direction:column;align-items:stretch}.unfold{justify-content:center}.ad-actions .ad-more a{display:flex;justify-content:center}}
+@media(max-width:560px){.ad-actions{flex-direction:column;align-items:stretch;padding-right:6px}.unfold{justify-content:center}.ad-actions .ad-more a{display:flex}}
 .ad h2.an{font-size:clamp(2.5rem,6vw,4.6rem);max-width:12ch}
 .ad .standfirst{margin:0 0 1rem;max-width:40ch}
 .ad-sub{max-width:46ch;margin:0}
@@ -251,11 +253,12 @@ a.set:hover h3{color:var(--red)}
 @media(max-width:860px){.ad-grid{grid-template-columns:1fr}.ad-grid > div:first-child{padding-right:6px}.ad .standfirst,.ad-sub,.ad-kicker,.ad-more{max-width:none}}
 
 .ad-more{margin:1.7rem 0 0}
-.ad-more a{display:inline-flex;align-items:center;gap:.6rem;min-height:50px;padding:0 1.35rem;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.ad-more a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-.ad-more a:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.ad-more a{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:0 1.3rem;line-height:1;background:transparent;color:var(--paper);border:2px solid var(--paper);font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;text-decoration:none;transition:background .2s,color .2s}
+.ad-more a:hover{background:var(--paper);color:var(--red)}
+.ad-more a:hover svg{transform:translateX(3px)}
+.ad-more svg{transition:transform .2s}
 .ad-more svg{width:14px;height:14px}
-@media(max-width:860px){.ad-more a{display:flex;justify-content:center}}
+
 @media(prefers-reduced-motion:reduce){.ad-more a{transition:none}}
 .coupon{--cpad:clamp(1.4rem,3vw,2.2rem);background:var(--paper);color:var(--ink);border:2px dashed var(--ink);position:relative;padding:var(--cpad);box-shadow:10px 10px 0 var(--ink);transform:rotate(.6deg)}
 .coupon .scis{position:absolute;top:-.85rem;left:clamp(1rem,3vw,2rem);background:var(--red);color:var(--paper);padding:.2rem .45rem;line-height:0}
@@ -485,7 +488,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
       </div>
       <div>
         <p class="standfirst">The whole story, stuck in a camera roll? Let me shoot it like it matters and give it somewhere to live.</p>
-        <p class="ad-sub">I build your car its own website, at your own address like <b class="addr">yourname.co.nz</b>. Your car, your story and your socials in one place. Nothing to maintain, and it's yours to keep.</p>
+        <p class="ad-sub">I build your car its own website, at your own web address, like <b class="addr">yourname.co.nz</b>. Your car, your story and your socials in one place. Nothing to maintain, and it's yours to keep.</p>
         <p class="ad-kicker">It just sits there looking good, which is more than most project cars manage.</p>
         <div class="ad-actions">
           <button class="unfold" type="button" aria-expanded="false" aria-controls="offer"><svg class="sc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.6 20 17M8.6 16.4 20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="uf-t">Unfold the offer</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
@@ -508,7 +511,7 @@ footer{background:var(--ink-3);color:var(--paper);padding-block:clamp(2.5rem,5vw
           <li>Your own one-page website, up to five sections</li>
           <li>Your story written and laid out, not just pasted in</li>
           <li>Mobile ready, with contact, socials and tap to call</li>
-          <li>Your own address, like yourname.co.nz, with hosting sorted</li>
+          <li>Your own web address, like yourname.co.nz, with hosting sorted</li>
         </ul>
         <a class="coupon-cta" href="mailto:hello@ss96.co.nz?subject=A%20website%20for%20my%20car" data-pick aria-expanded="false">Book your car in</a>
         <p class="coupon-fine"><b>Launch offer.</b> First five builds at $499 each. Photoshoot included. Just five spots.</p>
